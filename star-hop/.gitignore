@@ -1,0 +1,4 @@
+# raw image-to-3D downloads: large, kept on the local machine only
+models/*_raw.glb
+_test/
+__pycache__/
