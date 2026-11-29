@@ -105,15 +105,15 @@ canvas{display:block}
 #msg .msgText{font-size:20px;font-weight:700;margin:20px 0 0}
 #pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .pop{position:absolute;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 0 #000,0 0 6px #000;white-space:nowrap}
-#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(256*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(184*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touch .tb{position:absolute;box-sizing:border-box;margin-bottom:var(--sb);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:calc(28*var(--u));text-shadow:0 2px 0 #000;pointer-events:none}
 #touch .tb.on,#touch .pad span.on{background:rgba(255,214,70,.6)}#touch .tb.off{display:none}
-/* every button is the same size; each side is two above and one below, at matching heights. When the fire key appears
+/* every button is the same size, in two level rows on both sides. When the fire key appears
    it sits to the right of the skill key, and the skill key moves left to make room */
 #tbJump,#tbDash,#tbSkill,#tbFire,#tbDown,#tbUp{width:calc(76*var(--u));height:calc(76*var(--u))}
 #touch #tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(96*var(--u));width:calc(162*var(--u));height:calc(76*var(--u));gap:calc(10*var(--u));background:none;border:0;box-shadow:none;border-radius:0}
 #tbPad span{flex:1;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}
-#tbDown,#tbUp{left:calc(51*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u))}#tbUp{bottom:calc(178*var(--u))}
+#tbUp,#tbDown{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u))}#tbDown{left:calc(94*var(--u) + env(safe-area-inset-left,0px))}
 #tbJump,#tbDash,#tbSkill,#tbFire{margin-right:env(safe-area-inset-right,0px);flex-direction:column;line-height:1.05}
 #tbJump{right:calc(8*var(--u));bottom:calc(96*var(--u));background:rgba(40,150,90,.5)!important}
 #tbDash{right:calc(94*var(--u));bottom:calc(96*var(--u))}
@@ -124,7 +124,7 @@ canvas{display:block}
 #tbFire.on{background:rgba(255,214,70,.75)!important}
 #tbJump.on,#tbSkill.on{background:rgba(255,214,70,.75)!important}
 /* held upright: the picture fills the whole screen and the buttons float over the bottom of it */
-@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(256*var(--u) + var(--sb));background:none}
+@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(184*var(--u) + var(--sb));background:none}
  #touch .tb{background:rgba(14,10,40,.34);border-color:rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}}
 body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
 body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
