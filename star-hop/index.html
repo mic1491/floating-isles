@@ -10,7 +10,7 @@ canvas{display:block}
 .hidden{display:none!important}
 #hud{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px 12px;pointer-events:none;z-index:5}
 .pill{background:rgba(20,16,40,.55);border:2px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 14px;color:#fff;font-weight:900;font-size:18px;text-shadow:0 2px 0 #000;display:flex;align-items:center;gap:6px;backdrop-filter:blur(4px)}
-.pill .i{font-size:16px}
+.pill .i{font-size:16px}.pill .starlight{color:#d6f4ff;font-size:19px;line-height:1;text-shadow:0 0 6px #35a8ff,0 1px 2px #0b3d78}
 #pTime.hurry{background:rgba(200,30,60,.75);animation:blink .5s infinite alternate}
 @keyframes blink{to{transform:scale(1.08)}}
 #bossbar{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(520px,80vw);z-index:5;color:#fff;font-weight:900;text-align:center;text-shadow:0 2px 0 #000;pointer-events:none}
@@ -141,6 +141,50 @@ body.touch #bossbar{top:62px;bottom:auto}
 #touch #tbJump{background:rgba(30,140,80,.46)!important}#touch #tbSkill{background:rgba(190,115,10,.46)!important}#touch #tbFire{background:rgba(190,50,20,.46)!important}
 #touch #tbDown,#touch #tbDash,#touch #tbJump,#touch #tbSkill,#touch #tbFire,#touch #tbPad span{border:3px solid rgba(255,255,255,.68);box-shadow:0 2px 8px rgba(0,0,0,.28);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
 #touch #tbDown.on,#touch #tbDash.on,#touch #tbJump.on,#touch #tbSkill.on,#touch #tbFire.on,#touch #tbPad span.on{background:rgba(255,214,70,.78)!important;border-color:#fff;color:#fff}
+.mapBtns.extra .btn{animation:none;font-size:17px;padding:8px 18px;margin-top:10px}.mapBtns.extra{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+#shop,#book{justify-content:flex-start;padding:10px 12px 34px;overflow:auto;gap:10px}#book{background:radial-gradient(ellipse at 50% 20%,#2c2170,#100a2a 70%)}
+.exHead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(900px,100%);flex:0 0 auto}.exHead b{font-size:clamp(20px,4.5vw,34px);color:#ffd23f;text-shadow:0 3px 0 #5a1e3a}.exHead .btn{margin:0;font-size:14px;padding:7px 14px}
+.purse{font-weight:900;font-size:18px;background:rgba(0,0,0,.6);border:2px solid #bdeaff;border-radius:999px;padding:3px 14px;color:#d6f4ff;white-space:nowrap}.purse i{font-style:normal}
+.shopBody{display:flex;gap:16px;width:min(900px,100%);justify-content:center;align-items:flex-start}.shopLeft{flex:0 0 min(300px,36%);display:flex;flex-direction:column;align-items:center}
+#shopView{width:100%;height:44vh;min-height:140px;border:4px solid #ffd23f;border-radius:3px;box-sizing:border-box;box-shadow:0 0 0 0 transparent}
+#shopNote{font-weight:900;font-size:14px;color:#c8ffd8;margin-top:6px;min-height:2.6em;background:rgba(12,8,36,.85);border-radius:10px;padding:3px 8px}#shopBuy{margin-top:6px;font-size:19px;padding:8px 22px;animation:none}
+#shopGrid{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.item,.stick{font:inherit;color:#fff;background:rgba(40,30,96,.96);border:3px solid rgba(255,255,255,.22);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:2px}.item{cursor:pointer}
+.item span,.stick span{font-size:clamp(24px,5vw,38px);line-height:1.2}.item b,.stick b{font-size:clamp(12px,2vw,16px)}.item small{font-weight:900;color:#ffd23f;font-size:13px}
+.item.sel{border-color:#fff;box-shadow:0 0 0 3px #ffd23f;background:#4a3aa8}.item.worn small{color:#8cff9a}
+#bookGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;width:min(900px,100%)}.stick{opacity:.62}.stick.got{opacity:1;background:#fff4c8;color:#3a2200;border-color:#ffc218;box-shadow:0 4px 0 #b87a00}.stick small{font-size:12px;line-height:1.35;text-align:center;opacity:.85}
+#stickerToast{position:fixed;left:50%;top:108px;transform:translate(-50%,-14px);z-index:14;pointer-events:none;display:flex;align-items:center;gap:10px;background:#fff4c8;color:#3a2200;border:3px solid #ffc218;border-radius:18px;padding:6px 18px;font-weight:900;white-space:nowrap;opacity:0;transition:opacity .3s,transform .3s}#stickerToast.on{opacity:1;transform:translate(-50%,0)}#stickerToast span{font-size:32px}#stickerToast small{display:block;color:#1c6fb8;font-size:13px}
+@media (orientation:portrait) and (max-width:700px){.shopBody{flex-direction:column;align-items:center}.shopLeft{flex:0 0 auto;width:100%}#shopView{width:72%;height:30vh}#shopGrid{width:100%;flex:none}#bookGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:520px){#shop,#book{padding:4px 10px 20px;gap:4px}#shopView{height:46vh;min-height:100px}#shopNote{font-size:11px;min-height:0;margin-top:2px}#shopBuy{font-size:14px;padding:4px 16px;margin-top:3px}.item{padding:2px}.item span{font-size:20px;line-height:1.1}.item b{font-size:11px}.item small{font-size:10px}#shopGrid{gap:5px}#bookGrid{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.stick{padding:3px}.stick span{font-size:22px}.stick b{font-size:12px}.stick small{font-size:10px}.mapBtns.extra .btn{font-size:13px;padding:4px 12px;margin-top:4px}}
+#shop:not(.hidden)~#mute,#book:not(.hidden)~#mute{display:none}
+/* upright phones: the three cards share whatever height is left, so the go button is always on screen */
+@media (orientation:portrait) and (max-width:700px){
+ #select{overflow:hidden;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+ #select .cards{flex:1 1 0;min-height:0;justify-content:flex-start}
+ #select .hcard{flex:1 1 0;height:auto;min-height:0;max-height:230px}
+ #select .hcard .info{min-height:0}
+ #select .selBar{flex:0 0 auto;min-height:0;margin-top:8px;gap:4px 14px}#select .selSay{margin:0}#select .selBar .btn{margin:2px 0 6px}
+}
+@media (orientation:portrait) and (max-width:700px) and (max-height:640px){
+ #select .selTitle{font-size:18px;margin-top:28px}#select .cards{gap:5px;margin-top:5px}#select .hcard .home{display:none}
+ #select .hcard h2{font-size:15px}#select .hcard .info{padding:2px 7px}#select .stat{font-size:9px;margin:0}#select .abil{font-size:9.5px;line-height:1.28;margin-top:1px}
+ #select .selSay{font-size:13px}#select .selBar .btn{font-size:16px;padding:6px 18px}
+}
+.padRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#bigWord{position:fixed;left:50%;top:27%;z-index:11;pointer-events:none;white-space:nowrap;font-weight:900;font-size:clamp(44px,11vw,96px);line-height:1.25;padding:0 .2em;opacity:0;transform:translate(-50%,-50%);background:linear-gradient(#fff 8%,#ffe84a 42%,#ff9a1f 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #7a1e5a) drop-shadow(0 0 2px #40104a) drop-shadow(0 6px 12px rgba(0,0,0,.45))}
+#bigWord[data-lv="2"]{font-size:clamp(50px,12.5vw,112px);background-image:linear-gradient(#fff 8%,#8cffd8 42%,#14b4ff 88%)}
+#bigWord[data-lv="3"]{font-size:clamp(54px,13.5vw,128px);background-image:linear-gradient(#fff 8%,#ff9ad8 42%,#ff3d7a 88%)}
+#bigWord[data-lv="4"]{font-size:clamp(46px,12vw,140px);background-image:linear-gradient(100deg,#ff5a6a,#ffb020,#ffe94a,#4be08a,#38b8ff,#b46cff)}
+#bigWord.go{animation:bigpop 1.15s cubic-bezier(.2,1.7,.4,1) both}
+@keyframes bigpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.2) rotate(-14deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.22) rotate(5deg)}30%{transform:translate(-50%,-50%) scale(.96) rotate(-2deg)}40%,74%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}100%{opacity:0;transform:translate(-50%,-110%) scale(1.06)}}
+body.calm #bigWord{font-size:clamp(30px,6vw,52px)!important;top:20%}body.calm #bigWord.go{animation:calmword 1.1s ease both}@keyframes calmword{0%,100%{opacity:0}18%,76%{opacity:1}}
+.flystar{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font-style:normal;font-size:22px;line-height:1;margin:-11px 0 0 -11px;color:#eefaff;text-shadow:0 0 8px #35a8ff,0 0 3px #0b3d78}
+.pill.bump{animation:pillbump .28s ease-out}@keyframes pillbump{40%{transform:scale(1.28);background:rgba(40,130,230,.85)}}
+#confetti{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}#confetti i{position:absolute;top:-24px;border-radius:2px;animation:confall var(--t) var(--d) cubic-bezier(.25,.3,.6,1) both}
+@keyframes confall{to{transform:translate(var(--x),108vh) rotate(var(--r)) rotateY(var(--r))}}
+body:not(.calm) .rStars span.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) var(--d) backwards}@keyframes stamp{from{transform:scale(3.6) rotate(-50deg);opacity:0}}
+body.calm .rStars span.on{animation:calmword2 .6s ease var(--d) backwards}@keyframes calmword2{from{opacity:0}}
+@media (orientation:portrait) and (max-width:700px){#contBtn{font-size:19px;padding:11px 18px}}
 #padHint{position:fixed;left:50%;bottom:3px;transform:translateX(-50%);z-index:13;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 14px}
 #padHint.story{top:16px;bottom:auto}#padHint:empty{display:none}
 #padToast{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:14;pointer-events:none;font-weight:900;color:#fff;background:rgba(30,140,80,.92);border-radius:999px;padding:7px 18px;opacity:0;transition:opacity .3s;white-space:nowrap}#padToast.on{opacity:1}
@@ -165,7 +209,7 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
 <body>
 <div id="hud" class="hidden">
   <div class="pill"><span class="i">❤️</span><b id="hLives">5</b></div>
-  <div class="pill"><span class="i">💎</span><b id="hGems">0</b></div>
+  <div class="pill" title="星光"><span class="i starlight">★</span><b id="hGems">0</b></div>
   <div class="pill"><span class="i">⭐</span><b id="hMedals">0/3</b></div>
   <div class="pill"><b id="hScore">0</b></div>
   <div class="pill" id="pTime"><span class="i">⏱</span><b id="hTime">300</b></div>
@@ -192,13 +236,13 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
     <b>P / Esc</b><span>暫停　<b>M</b> 靜音</span>
     <b>🎮 手把</b><span>搖桿移動、A 跳、X 衝刺、Y 技能、B 火球、Start 暫停</span>
   </div>
-  <div class="touchTip">手機玩：下方按鈕操作，直拿、橫拿都可以</div><button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><button class="padBtn" id="padTitle">🎮 手把按鍵設定</button><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
+  <div class="touchTip">手機玩：下方按鈕操作，直拿、橫拿都可以</div><button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><div class="padRow"><button class="padBtn" id="fxTitle">特效：華麗 ✨</button><button class="padBtn" id="padTitle">🎮 手把按鍵設定</button></div><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
 </div>
 
 <div id="select" class="screen hidden"><button class="homeBtn" id="selHome">🏠 回主畫面</button><div class="selTitle">選擇你的星星旅人</div><div class="cards" id="cards"></div>
  <div class="selBar"><div class="selSay" id="selSay">← → 選擇，空白鍵 / Enter 決定（也可以直接點卡片）</div><button class="btn alt hidden" id="selBack">換一位</button><button class="btn hidden" id="selGo">出發冒險！</button></div></div>
 <div id="map" class="screen hidden"><div class="mapTitle">🗺️ 星星群島</div><div id="mapBoard"><svg id="mapPaths" viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div>
- <div class="mapInfo" id="mapInfo"></div><div class="mapEnd" id="mapEnd"></div><div class="mapHint">← → 選擇關卡　空白鍵 / Enter 出發（也可以直接點關卡）</div><div class="mapBtns"><button class="modeBtn" id="modeMap">難度：一般</button><button class="btn alt" id="mapHero">換角色</button><button class="btn alt" id="mapStory">看開場故事</button><button class="btn alt" id="mapHome">🏠 回主畫面</button><button class="btn alt" id="padMap">🎮 手把設定</button></div></div>
+ <div class="mapInfo" id="mapInfo"></div><div class="mapEnd" id="mapEnd"></div><div class="mapHint">← → 選擇關卡　空白鍵 / Enter 出發（也可以直接點關卡）</div><div class="mapBtns extra"><button class="btn" id="mapShop">🛍️ 星光商店</button><button class="btn" id="mapBook">📒 貼紙簿</button></div><div class="mapBtns"><button class="modeBtn" id="modeMap">難度：一般</button><button class="btn alt" id="mapHero">換角色</button><button class="btn alt" id="mapStory">看開場故事</button><button class="btn alt" id="mapHome">🏠 回主畫面</button><button class="btn alt" id="padMap">🎮 手把設定</button><button class="btn alt" id="fxMap">特效：華麗 ✨</button></div></div>
 <div id="card" class="screen hidden"><div class="big" id="cardTitle"></div><div class="small" id="cardSub"></div></div>
 <div id="story" class="hidden"><img id="stImg" alt=""><img id="stFig" class="hidden" alt=""><div class="stShade"></div>
  <div id="stChoice"></div><div class="stBox"><img id="stFace" class="hidden" alt=""><div class="stMain"><b id="stName"></b><p id="stText"></p></div><span id="stNext">▼</span></div>
@@ -213,6 +257,10 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
   <div class="tb" id="tbSkill" data-k="star">★</div>
   <div class="tb off" id="tbFire" data-k="fire">火</div>
 </div>
+<div id="shop" class="screen hidden"><div class="exHead"><button class="btn alt" id="shopClose">← 回地圖</button><b>星光商店</b><span class="purse">★ <i id="shopWallet">0</i></span></div>
+ <div class="shopBody"><div class="shopLeft"><div id="shopView"></div><div id="shopNote"></div><button class="btn" id="shopBuy">兌換</button></div><div id="shopGrid"></div></div></div>
+<div id="book" class="screen hidden"><div class="exHead"><button class="btn alt" id="bookClose">← 回地圖</button><b>成就貼紙簿</b><span class="purse" id="bookCount"></span></div><div id="bookGrid"></div></div>
+<div id="stickerToast"></div><div id="bigWord"></div><div id="confetti"></div>
 <div id="padSet" class="screen hidden"><div class="psBox"><h2>🎮 手把／搖桿按鍵設定</h2><div id="psStep"></div><div id="psAsk"></div><div id="psNote"></div><div id="psDone"></div>
  <div class="psBtns"><button class="btn alt hidden" id="psSkip">略過這一鍵</button><button class="btn alt" id="psReset">回復預設</button><button class="btn alt" id="psCancel">取消</button></div></div></div>
 <div id="padHint"></div><div id="padToast"></div>
@@ -343,7 +391,7 @@ TEX.wind=cTex((g,w,h)=>{ g.clearRect(0,0,w,h); for(let i=0;i<9;i++){ const x=3+i
 TEX.wind.wrapS=TEX.wind.wrapT=THREE.RepeatWrapping;
 const MAT={ brick:mat(0xffffff,{map:TEX.brick}), q:mat(0xffffff,{map:TEX.q,emissive:0x664400,emissiveIntensity:0.3}), used:mat(0xffffff,{map:TEX.used}),
  lava:new THREE.MeshBasicMaterial({map:TEX.lava}), eye:mat(0x16142a,{roughness:.2}), white:mat(0xffffff,{roughness:.3}),
- gem:mat(0x46e6ff,{emissive:0x0f8ab0,emissiveIntensity:.7,roughness:.15,metalness:.3}), gold:mat(0xffd23f,{emissive:0xff9a00,emissiveIntensity:.55,roughness:.25,metalness:.5}),
+ gem:mat(0xe4f8ff,{emissive:0x58bfff,emissiveIntensity:.7,roughness:.15,metalness:.3}), gold:mat(0xffd23f,{emissive:0xff9a00,emissiveIntensity:.55,roughness:.25,metalness:.5}),
  spike:mat(0xd8dde6,{metalness:.6,roughness:.3}) };
 
 // ================= themes =================
@@ -394,7 +442,7 @@ const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Arrow
 function setKey(k,v){ if(v&&!I.down[k]) I.hit[k]=true; I.down[k]=v; }
 addEventListener('keydown',e=>{ const k=KEYMAP[e.code]; if(k){ e.preventDefault(); if(!e.repeat) setKey(k,true); }
  if(e.code==='Enter'){ if(G.state==='title'){ if(!e.repeat){ e.preventDefault(); readSave()?continueGame():startGame(); I.hit={}; } } else if(G.state==='msg') $('#msgBtn').click(); }
- if(e.code==='Escape'&&G.state==='padset') closePadSet(); else if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
+ if(e.code==='Escape'&&(G.state==='shop'||G.state==='book')) closeExtra(); else if(e.code==='Escape'&&G.state==='padset') closePadSet(); else if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
 addEventListener('keyup',e=>{ const k=KEYMAP[e.code]; if(k) setKey(k,false); });
 addEventListener('blur',()=>{ for(const k in I.down) I.down[k]=false; });
 // touch deck: each finger presses whatever is under it now, with generous hit areas; sliding switches buttons
@@ -418,7 +466,7 @@ document.body.classList.toggle('touch',isTouch);
 // Standard layout: stick / d-pad move, A jump (and confirm), X dash, Y skill, B fire, Start pause, Back title screen.
 // A button only counts from the moment it is freshly pressed, so one press never acts on two screens.
 const PAD={prev:{},held:new Set(),seen:false};
-const PAD_HINT={title:'Ⓐ 開始　Ⓧ 難度　Ⓨ 重新開始',select:'← → 選擇　Ⓐ 決定　Ⓑ 換一位　⧉ 主畫面',map:'← → 選關　Ⓐ 出發　Ⓨ 換角色　Ⓧ 難度　⧉ 主畫面',story:'Ⓐ 繼續　☰ 跳過　⧉ 主畫面',msg:'Ⓐ 繼續　⧉ 主畫面',pause:'Ⓐ 或 ☰ 繼續　⧉ 主畫面'};
+const PAD_HINT={title:'Ⓐ 開始　Ⓧ 難度　Ⓨ 重新開始',select:'← → 選擇　Ⓐ 決定　Ⓑ 換一位　⧉ 主畫面',map:'← → 選關　Ⓐ 出發　Ⓨ 換角色　Ⓧ 難度　Ⓑ 商店　☰ 貼紙　⧉ 主畫面',shop:'← → 選擇　Ⓐ 兌換／換上　Ⓑ 返回',book:'Ⓐ Ⓑ 返回',story:'Ⓐ 繼續　☰ 跳過　⧉ 主畫面',msg:'Ⓐ 繼續　⧉ 主畫面',pause:'Ⓐ 或 ☰ 繼續　⧉ 主畫面'};
 const PADMAP_KEY='starhop.pad.v1';
 function padMaps(){ try{ const m=JSON.parse(localStorage.getItem(PADMAP_KEY)); return m&&typeof m==='object'?m:{}; }catch(e){ return {}; } }
 let PADMAPS=padMaps();
@@ -471,6 +519,8 @@ function pollPad(){ if(G.state==='padset'){ pollPadSet(); padHint(); return; } c
  else if(st==='pause'||st==='msg'){ if((st==='pause'&&edge('start'))) togglePause(); else if(edge('jump')) $('#msgBtn').click(); else if(edge('back')) goHome(); }
  else if(st==='play'&&(edge('start')||edge('back'))){ padRelease(); togglePause(); }
  else if(st==='map'&&(edge('star')||edge('dash')||edge('back'))){ $(edge('back')?'#mapHome':edge('star')?'#mapHero':'#modeMap').click(); }
+ else if((st==='shop'||st==='book')&&(edge('fire')||edge('back'))){ closeExtra(); }
+ else if(st==='map'&&(edge('fire')||edge('start'))){ edge('fire')?openShop():openBook(); }
  else if(st==='select'&&(edge('fire')||edge('back'))){ if(edge('back')) goHome(); else if(SEL.chosen) unchoose(); }
  else if(st==='story'&&(edge('start')||edge('back'))){ if(edge('back')) goHome(); else skipStory(); }
  else { for(const k of ['left','right','down','jump','dash','star','fire']){
@@ -652,7 +702,7 @@ const HEROES={
  hoshi:{d:null,name:'小星',color:'#ffd23f',attr:'星光屬性',home:'星屑星的擦星人',story:'住在只有一張床大的小星球，每晚擦亮自己的星星。有天它不亮了，她就把它背上，出發找回星光。',
   stats:{速度:3,跳躍:3,攻擊:4,操控:5},skill:'星星彈',skillText:'遠距離發射，穿透兩個敵人',special:'二段翻滾，好上手',weak:'背上的星星會累，要喘口氣',icon:'★',run:9,brake:45,airDashes:1,arm:1,glow:0xffe27a},
  luya:{d:null,name:'露芽',color:'#8ee86a',attr:'草木屬性',home:'苔光星的守林人',story:'守著最後一片發光森林，聽得懂植物說話。森林只剩一棵樹還亮著，她要趕在它熄滅前找回星根。',
-  stats:{速度:2,跳躍:5,攻擊:3,操控:4},skill:'藤蔓鞭',skillText:'抽打並拉回寶石；空中可勾住高處',special:'二段跳踩彈跳花、會慢慢回血',weak:'怕火：熔岩洞窟裡不能回血',icon:'藤',run:8.2,brake:45,airDashes:1,arm:.42,glow:0x9dff7a},
+  stats:{速度:2,跳躍:5,攻擊:3,操控:4},skill:'藤蔓鞭',skillText:'抽打並拉回星光；空中可勾住高處',special:'二段跳踩彈跳花、會慢慢回血',weak:'怕火：熔岩洞窟裡不能回血',icon:'藤',run:8.2,brake:45,airDashes:1,arm:.42,glow:0x9dff7a},
  ahui:{d:null,name:'阿彗',color:'#ff9a3c',attr:'彗星屬性',home:'長尾星的信差',story:'七十年才繞宇宙一圈送信。郵袋裡有一封沒人敢送的信，收件人是史萊姆大王，寄件人寫著「你的老朋友」。',
   stats:{速度:5,跳躍:3,攻擊:5,操控:2},skill:'彗尾衝撞',skillText:'拖著火焰猛衝，撞碎磚牆、能傷大王',special:'空中連衝三次、跑得最快',weak:'煞車很差，容易衝過頭',icon:'彗',run:11.6,brake:17,airDashes:3,arm:.5,glow:0xffa040}};
 const HERO=()=>HEROES[G.hero];
@@ -860,7 +910,7 @@ function addClouds(grp,r,W,y0,y1,z0,z1,col){ const m=mat(col,{roughness:1,emissi
 function spawn(d){ const x=d.x, y=d.y; let e=null;
  switch(d.type){
   case 'start': G.start={x:x+.5,y}; return;
-  case 'gem': e={type:'gem',x:x+.5,y:y+.2,w:.6,h:.6,m:M(GEO.oct,MAT.gem,.22,.3,.22,0,0,0)}; e.m.position.set(e.x,e.y+.3,0); break;
+  case 'gem': e={type:'gem',x:x+.5,y:y+.2,w:.6,h:.6,m:starlight(0,0,0)}; e.m.position.set(e.x,e.y+.3,0); break;
   case 'medal': { const key=G.lvl+':'+x+','+y; if(G.medalsGot.has(key)){ G.levelMedals++; return; } e={type:'medal',key,x:x+.5,y:y,w:.9,h:1,m:M(GEO.star,MAT.gold,1.3,1.3,1.3,0,0,0)}; break; }
   case 'slime': { const md=makeSlime(); e={type:'slime',enemy:true,x:x+.5,y,w:.8,h:.7,vx:-2,vy:0,edge:true,md,m:md.g}; break; }
   case 'hedge': { const md=makeHedge(); e={type:'hedge',enemy:true,spiky:true,x:x+.5,y,w:.8,h:.75,vx:-2.8,vy:0,edge:true,md,m:md.g}; break; }
@@ -898,7 +948,7 @@ function updHedge(e,dt){ if(!e.ball||e.dead){ updWalker(e,dt); return; }
  if(r.ground) e.vy=0;
  if(r.wall){ const ty=Math.floor(e.y+.3), tx=r.wallX, c=tile(tx,ty); if(c==='B') breakBrick(tx,ty); else if('?PMDWV'.includes(c)) hitBox(tx,ty,false); else SFX.play('bump'); e.vx=-e.vx; }
  if(Math.abs(e.vx)>1){ for(const o of G.ents){ if(o===e||!o.alive||o.dead||!o.enemy||o.type==='boss') continue;
-   if(overlap(e,o)){ knockKill(o,Math.sign(e.vx)); e.combo=(e.combo||0)+1; if(e.combo>1) popText(e.combo+' 連擊！',o.x,o.y+2,'#ff7ab0',22); if(e.combo>=4) oneUp(); } }
+   if(overlap(e,o)){ sticker('bowling'); knockKill(o,Math.sign(e.vx)); e.combo=(e.combo||0)+1; if(e.combo>1) popText(e.combo+' 連擊！',o.x,o.y+2,'#ff7ab0',22); if(e.combo>=4) oneUp(); } }
   const B=G.boss; if(B&&B.alive&&!B.dead&&overlap(e,B)&&B.inv<=0){ bossDamage(B,2); e.vx=-e.vx; } }
  else { e.rest-=dt; if(e.rest<=0){ e.ball=false; e.spiky=true; e.vx=-2.8; e.vy=5; } }
  if(e.y<-6) e.alive=false; }
@@ -913,11 +963,11 @@ function updRoot(e,dt){ e.t+=dt; e.m.scale.y=Math.min(1,e.t/.8); }
 function climb(p){ if(p.dead||!I.down.jump||p.pound||p.dashT>0) return false;
  const e=G.ents.find(o=>o.type==='root'&&o.alive&&Math.abs(p.x-o.x)<.8&&p.y>=o.y-.3&&p.y<o.y+o.h*Math.min(1,o.t/.8)); if(!e) return false;
  p.vy=7.5; p.vx*=.6; p.x+=(e.x-p.x)*.08; p.flipT=0; p.hook=null; p.airDash=true; p.airJump=true; if(Math.random()<.25) burst(p.x,p.y,0,1,0x8cff9a,1,.1,2,.4);
- if(p.y>e.y+e.h-2.2){ warp({tx:e.tx,ty:e.ty}); popText('來到雲上了！寶石吃到飽',p.x,p.y+3,'#fff6c8',24); } return true; }
+ if(p.y>e.y+e.h-2.2){ warp({tx:e.tx,ty:e.ty}); popText('來到雲上了！星光撿到飽',p.x,p.y+3,'#fff6c8',24); } return true; }
 function warp(e){ const p=G.player; SFX.play('warp'); flash(.7); p.x=e.tx+.5; p.y=e.ty; p.vx=0; p.vy=0; p.dashT=0; setArea(); G.cam.x=p.x; G.cam.y=p.y+2; burst(p.x,p.y+.8,0,20,0xffe27a,4,.12,0,.6); }
 function setArea(){ const A=G.def.areas, x=G.player?G.player.x:3; G.area=A?A.find(a=>x>=a[0]&&x<=a[1])||null:null;
- const k=G.area&&G.area[2]; const view=k==='cloud'?'sky':k==='crystal'?'cave':G.def.theme; if(G.view!==view){ G.view=view; setBackdrop(view); const T=THEMES[view]; scene.fog.color.setHex(T.fog); scene.fog.near=T.fogN; scene.fog.far=T.fogF; } }
-function makePlayer(x,y){ const m=makePlayerModel(); return {x,y,w:.7,h:.9,vx:0,vy:0,face:1,power:0,onGround:false,coyote:0,jumpBuf:0,invuln:0,dashT:0,dashCd:0,airDash:true,dashN:1,airJump:true,flipT:0,calm:0,hook:null,rushT:0,pound:0,poundT:0,combo:0,onPlat:null,prevY:y,sq:0,run:0,rotY:.9,dead:false,deadT:0,fireCd:0,m}; }
+ const k=G.area&&G.area[2]; if(k==='cloud') sticker('cloud'); if(k==='crystal') sticker('cave'); const view=k==='cloud'?'sky':k==='crystal'?'cave':G.def.theme; if(G.view!==view){ G.view=view; setBackdrop(view); const T=THEMES[view]; scene.fog.color.setHex(T.fog); scene.fog.near=T.fogN; scene.fog.far=T.fogF; } }
+function makePlayer(x,y){ const m=makePlayerModel(); dressUp(m); return {x,y,w:.7,h:.9,vx:0,vy:0,face:1,power:0,onGround:false,coyote:0,jumpBuf:0,invuln:0,dashT:0,dashCd:0,airDash:true,dashN:1,airJump:true,flipT:0,calm:0,hook:null,rushT:0,pound:0,poundT:0,combo:0,onPlat:null,prevY:y,sq:0,run:0,rotY:.9,dead:false,deadT:0,fireCd:0,m}; }
 function setPower(p,n){ p.power=n; p.h=n>0?1.3:.9; p.w=n>0?.8:.7; const m=p.m;
  m.mat.color.setHex(n===2?0xc08068:0xb4b4b4); m.mat.emissive.setHex(n===2?0xffb890:0xffffff); m.glow.visible=n===2; m.dande.g.visible=n===3; }
 
@@ -940,9 +990,9 @@ const overlap=(a,b)=>Math.abs(a.x-b.x)<(a.w+b.w)/2&&a.y<b.y+b.h&&a.y+a.h>b.y;
 
 // ================= interactions =================
 function addScore(n,x,y,col){ G.score+=n; if(x!==undefined) popText(n,x,y,col||'#fff'); }
-function addGem(n=1){ G.gems+=n; if(G.gems>=100){ G.gems-=100; oneUp(); } }
+function addGem(n=1){ earnLight(n); G.gems+=n; if(G.gems>=100){ G.gems-=100; oneUp(); } }
 function oneUp(){ G.lives++; SFX.play('oneup'); const p=G.player; popText('1UP!',p.x,p.y+2,'#7dff7a',28); }
-function shake(a){ G.shake=Math.max(G.shake,a); }
+function shake(a){ G.shake=Math.max(G.shake,FX.lite?a*.3:a); }
 function breakBrick(x,y){ setTile(x,y,' '); SFX.play('break'); addScore(50); for(let i=0;i<4;i++) burst(x+.5,y+.5,0,3,0xd9733f,7,.3,30,1,6); burst(x+.5,y+.5,0,8,0x6e2e18,4,.12,20,.6); shake(.12); }
 function bumpBox(x,y){ const b=G.boxes[x+','+y]; if(b) b.bt=0.2;
  for(const e of G.ents) if(e.alive&&!e.dead&&Math.abs(e.x-(x+.5))<.5+e.w/2&&e.y>=y+.9&&e.y<y+1.6){ if(e.enemy&&e.type!=='boss') knockKill(e,e.x<x+.5?-1:1); if(e.type==='gem') collect(e); } }
@@ -955,7 +1005,10 @@ function hitBox(x,y,fromAbove){ const c=tile(x,y), p=G.player;
  else if(c==='V'){ sproutVine(x,y); }
  else if(c==='B'){ if(p.power>0||fromAbove) breakBrick(x,y); else { bumpBox(x,y); SFX.play('bump'); } }
  else if(c==='U'||c==='S'||c==='#') SFX.play('bump'); }
-function popGem(x,y,down){ SFX.play('gem'); addGem(); addScore(100,x+.5,y+1.5,'#7ff3ff'); const m=M(GEO.oct,MAT.gem,.22,.3,.22,x+.5,y+(down?-.2:1.2),0); world.add(m); G.ents.push({type:'popgem',alive:true,t:0,x:x+.5,y:y+(down?-.2:1.2),dir:down?-1:1,m,w:0,h:0}); }
+// 星光: the little pale-blue stars scattered through the levels (the big gold ones are medals)
+const STARLIGHT_EDGE=new THREE.MeshBasicMaterial({color:0x1769b8,side:THREE.BackSide});
+function starlight(x,y,z){ const m=M(GEO.star,MAT.gem,.36,.36,.36,x,y,z); const edge=new THREE.Mesh(GEO.star,STARLIGHT_EDGE); edge.scale.set(1.24,1.24,.8); m.add(edge); return m; }
+function popGem(x,y,down){ starChime(x+.5,y+(down?-.4:1)); addGem(); addScore(100,x+.5,y+1.5,'#7ff3ff'); const m=starlight(x+.5,y+(down?-.2:1.2),0); world.add(m); G.ents.push({type:'popgem',alive:true,t:0,x:x+.5,y:y+(down?-.2:1.2),dir:down?-1:1,m,w:0,h:0}); }
 function spawnPower(x,y,down){ SFX.play('appear'); const p=G.player; let e;
  if(p.power===0){ const g=new THREE.Group(); M(GEO.sph,EM.fruit,.3,.28,.3,0,.3,0,g); M(GEO.sph,MAT.white,.07,.07,.05,-.12,.42,.22,g); M(GEO.cone,EM.leaf,.08,.2,.08,.06,.66,0,g).rotation.z=-.6; M(GEO.cyl,EM.stem,.02,.12,.02,0,.6,0,g);
   e={type:'fruit',x:x+.5,y:down?y-1:y,w:.6,h:.6,vx:p.x<x+.5?-2.5:2.5,vy:0,rise:down?0:1,m:g}; }
@@ -969,20 +1022,19 @@ function makeDande(){ const g=new THREE.Group(); M(GEO.cyl,EM.stem,.03,.55,.03,0
  M(GEO.sph,MAT.gold,.05,.05,.05,0,0,0,puff); return {g,puff}; }
 function spawnDande(x,y,down){ SFX.play('appear'); const md=makeDande(); const e={type:'dande',x:x+.5,y:down?y-1:y,w:.7,h:1,vx:0,vy:0,rise:down?0:1,md,m:md.g}; e.alive=true; G.ents.push(e); world.add(e.m); }
 function collect(e){ const p=G.player; e.alive=false; world.remove(e.m);
- if(e.type==='gem'){ G.gemGot++; SFX.play('gem'); addGem(); addScore(50); burst(e.x,e.y+.3,0,6,0x7ff3ff,3,.08,0,.4); }
- if(e.type==='medal'){ SFX.play('medal'); G.medalsGot.add(e.key); G.levelMedals++; saveGame(); addScore(2000,e.x,e.y+1,'#ffd23f'); burst(e.x,e.y+.5,0,30,0xffd23f,7,.14,5,.9); flash(.35); }
+ if(e.type==='gem'){ G.gemGot++; starChime(e.x,e.y); addGem(); addScore(50); burst(e.x,e.y+.3,0,6,0x7ff3ff,3,.08,0,.4); }
+ if(e.type==='medal'){ SFX.play('medal'); G.medalsGot.add(e.key); G.levelMedals++; if(G.medalsGot.size>=8) sticker('medals'); saveGame(); addScore(2000,e.x,e.y+1,'#ffd23f'); burst(e.x,e.y+.5,0,30,0xffd23f,7,.14,5,.9); flash(.35); }
  if(e.type==='fruit'){ SFX.play('power'); setPower(p,Math.max(1,p.power)); p.growT=.6; addScore(1000,e.x,e.y+1,'#ffb3c6'); burst(p.x,p.y+.8,0,20,0xff5d8f,5,.12,0,.6); }
  if(e.type==='dande'){ SFX.play('power'); setPower(p,3); p.growT=.6; addScore(1000,e.x,e.y+1,'#c8ffd8'); burst(p.x,p.y+.8,0,25,0xffffff,5,.1,-2,.9); popText('蒲公英！空中按住跳躍可以滑翔',p.x,p.y+3,'#c8ffd8',20); }
  if(e.type==='crystal'){ SFX.play('power'); setPower(p,2); p.growT=.6; addScore(1000,e.x,e.y+1,'#ffb340'); burst(p.x,p.y+.8,0,25,0xff8a1a,6,.12,0,.6); }
  updHud(); }
-function praise(){ G.kills++; if(G.easy&&G.kills%3===0) popText(['好厲害！','太棒了！','超強！'][Math.floor(G.kills/3)%3],G.player.x,G.player.y+3,'#ffd23f',28); }
-function stompKill(e){ praise(); e.dead=true; e.deadT=0; SFX.play('stomp'); const p=G.player; p.combo++; const tbl=[100,200,400,800,1000,2000,4000,8000];
+function stompKill(e){ praise(e); e.dead=true; e.deadT=0; SFX.play('stomp'); const p=G.player; p.combo++; const tbl=[100,200,400,800,1000,2000,4000,8000];
  if(p.combo>tbl.length){ oneUp(); } else addScore(tbl[p.combo-1],e.x,e.y+1.2,p.combo>2?'#ffd23f':'#fff');
- if(p.combo>=3) popText(p.combo+' 連擊！',e.x,e.y+2,'#ff7ab0',24);
+ if(p.combo>=4) sticker('combo'); if(p.combo>=3) popText(p.combo+' 連擊！',e.x,e.y+2,'#ff7ab0',24);
  burst(e.x,e.y+.3,0,12,e.type==='hedge'?0x7a4a2a:0x5ad65a,5,.12,15,.5); G.hitstop=.04; }
-function knockKill(e,dir){ if(e.dead) return; praise(); e.dead=true; e.knock=true; e.vy=11; e.vx=dir*4; SFX.play('knock'); addScore(200,e.x,e.y+1,'#fff'); burst(e.x,e.y+.4,0,10,0xffffff,6,.1,10,.4); G.hitstop=.05; }
+function knockKill(e,dir){ if(e.dead) return; praise(e); e.dead=true; e.knock=true; e.vy=11; e.vx=dir*4; SFX.play('knock'); addScore(200,e.x,e.y+1,'#fff'); burst(e.x,e.y+.4,0,10,0xffffff,6,.1,10,.4); G.hitstop=.05; }
 function hurt(){ const p=G.player; if(p.invuln>0||p.dashT>0||G.state!=='play') return; p.calm=0; p.hook=null;
- if(G.easy&&p.power===0){ const n=Math.min(5,G.gems); G.gems-=n; p.invuln=2.5; SFX.play('shrink'); shake(.2); p.vy=Math.max(p.vy,9); p.pound=0; popText(n?'哎呀！掉了 '+n+' 顆寶石':'哎呀！沒事，繼續！',p.x,p.y+2.2,'#ffd9a0',22); updHud(true); return; }
+ if(G.easy&&p.power===0){ const n=Math.min(5,G.gems); G.gems-=n; p.invuln=2.5; SFX.play('shrink'); shake(.2); p.vy=Math.max(p.vy,9); p.pound=0; popText(n?'哎呀！掉了 '+n+' 顆星光':'哎呀！沒事，繼續！',p.x,p.y+2.2,'#ffd9a0',22); updHud(true); return; }
  if(p.power>0){ setPower(p,p.power>=2?1:0); p.invuln=2; SFX.play('shrink'); shake(.25); p.vy=Math.max(p.vy,8); p.pound=0; } else die(); }
 // easy mode: remember the last firm spot, and put the player back there instead of losing a life
 function markSafe(p){ const x=Math.floor(p.x), y=Math.floor(p.y+.01)-1; const firm=c=>c==='#'||c==='S'||c==='-'||c==='U'; // not bricks: they can be broken away
@@ -993,7 +1045,7 @@ function rescue(){ const p=G.player, s=G.safe||(G.check&&G.check.lvl===G.lvl?G.c
  flash(.55); SFX.play('power'); burst(p.x,p.y+.8,0,24,0x9dffce,5,.13,0,.7); popText(['沒關係，再來一次！','差一點點！加油！','你可以的！'][Math.floor(Math.random()*3)],p.x,p.y+2.6,'#c8ffd8',24); }
 function die(lava){ const p=G.player; if(p.dead) return; if(G.easy){ rescue(); return; } p.dead=true; p.deadT=0; p.vy=17; p.pound=0; p.dashT=0; G.state='dying'; G.stateT=0; Music.stop(); SFX.play('die'); shake(.3);
  if(lava) burst(p.x,p.y+.5,0,30,0xff6a00,6,.16,5,.9,4); }
-function flash(a){ const f=$('#flash'); f.style.transition='none'; f.style.opacity=a; requestAnimationFrame(()=>{ f.style.transition='opacity .4s'; f.style.opacity=0; }); }
+function flash(a){ if(FX.lite) a*=.2; const f=$('#flash'); f.style.transition='none'; f.style.opacity=a; requestAnimationFrame(()=>{ f.style.transition='opacity .4s'; f.style.opacity=0; }); }
 
 // ================= step =================
 function step(dt){
@@ -1039,7 +1091,7 @@ function updPlayer(p,dt,wasPlat){
    p.vy=17; p.extraJ=0; p.jumpBuf=0; p.flipT=.42; SFX.play('jump'); burst(p.x,p.y+.5,0,14,0x9dffce,4,.12,3,.4); }
   p.vy-=((p.vy>0&&I.down.jump)?44:80)*dt; if(p.vy<-24) p.vy=-24;
   p.gliding=p.power===3&&!p.onGround&&I.down.jump&&(p.vy<0||p.windT>0)&&!(p.flipT>0);
-  if(p.gliding){ p.vy=Math.max(p.vy,-2.2); if(Math.abs(p.vx)>7.5) p.vx-=Math.sign(p.vx)*25*dt; if(Math.random()<.06) burst(p.x,p.y+1.9,0,1,0xffffff,1.2,.07,-1.5,1); } }
+  if(p.gliding){ sticker('glide'); p.vy=Math.max(p.vy,-2.2); if(Math.abs(p.vx)>7.5) p.vx-=Math.sign(p.vx)*25*dt; if(Math.random()<.06) burst(p.x,p.y+1.9,0,1,0xffffff,1.2,.07,-1.5,1); } }
  climb(p);
  p.prevY=p.y;
  const r=moveBody(p,p.vx*dt,p.vy*dt,true);
@@ -1193,14 +1245,14 @@ function bossContact(e,p){ if(e.dead) return;
 function bossDamage(e,n){ e.hp-=n; e.inv=1; SFX.play('bosshit'); shake(.3); G.hitstop=.08; popText('-'+n,e.x,e.y+e.h+.5,'#ff7ab0',30); burst(e.x,e.y+1.5,0,15,0xff7ab0,6,.15,8,.5);
  $('#bossfill').style.width=Math.max(0,e.hp/e.max*100)+'%'; if(e.hp<=0){ e.dead=true; e.deadT=0; G.timeScale=.35; addScore(10000,e.x,e.y+3,'#ffd23f'); Music.stop(); flash(.6);
   for(const o of G.ents) if(o.type==='wave'||(o.enemy&&o!==e&&!o.dead)) { if(o.type==='wave'){ o.alive=false; world.remove(o.m);} else knockKill(o,1); } } }
-function bossGone(e){ G.timeScale=1; SFX.play('medal'); const g=makeGoal(G.player.x<184?192.5:176.5,4); g.alive=true; g.arm=T+1; G.ents.push(g); world.add(g.m); burst(g.x,6,0,40,0xffd23f,8,.15,4,1);
+function bossGone(e){ bigWord('打敗大王！',4); confetti(110); if(!FX.lite) for(let i=0;i<7;i++) setTimeout(()=>{ if(G.state==='play') firework(e.x+rand(-7,7),rand(6,10)); },i*180); sticker('boss'); G.timeScale=1; SFX.play('medal'); const g=makeGoal(G.player.x<184?192.5:176.5,4); g.alive=true; g.arm=T+1; G.ents.push(g); world.add(g.m); burst(g.x,6,0,40,0xffd23f,8,.15,4,1);
  for(let i=0;i<12;i++){ const gm=spawn({type:'gem',x:Math.floor(e.x)+i-6,y:6+Math.floor(Math.random()*3)}); }
  $('#bossbar').classList.add('hidden'); popText('打倒史萊姆大王！',g.x,8,'#ffd23f',34); }
 function startBoss(){ G.bossOn=true; const gx=G.def.arenaGate; G.safe={x:gx+4.5,y:4}; // a rescue must never put the player outside the arena SFX.play('gate'); shake(.4); Music.start('boss');
  G.gate=new THREE.Group(); world.add(G.gate); for(let y=4;y<16;y++){ G.tiles[y][gx]='S'; const m=M(GEO.tile,EM.gate,1,1,1,gx+.5,y+.5+12,0,G.gate); m.userData.ty=y+.5; }
  $('#bossbar').classList.remove('hidden'); $('#bossfill').style.width='100%'; if(G.boss) G.boss.inv=1.5; popText('史萊姆大王出現了！',G.player.x+6,9,'#ff7ab0',30);
  talkOnce('boss',bossTalk,()=>{ if(G.state==='storyEnd') G.state='play'; }); }
-const UPD={slime:updWalker,hedge:updHedge,dande:updCrystal,bat:updBat,spitter:updSpitter,seed:updSeed,fire:updFire,pstar:updStar,root:updRoot,vine:updVine,bloom:updBloom,fruit:updFruit,crystal:updCrystal,popgem:updPopgem,wave:updWave,boss:updBoss};
+const UPD={slime:updWalker,hedge:updHedge,dande:updCrystal,bat:updBat,spitter:updSpitter,seed:updSeed,fire:updFire,pstar:updStar,starpop:updStarpop,root:updRoot,vine:updVine,bloom:updBloom,fruit:updFruit,crystal:updCrystal,popgem:updPopgem,wave:updWave,boss:updBoss};
 
 // ================= visuals =================
 let T=0;
@@ -1212,7 +1264,7 @@ function syncVisuals(dt){ T+=dt; const p=G.player; if(!p) return;
  if(G.gate) for(const m of G.gate.children) m.position.y=lerp(m.position.y,m.userData.ty,Math.min(1,dt*8));
  for(const e of G.ents){ const m=e.m; if(!m) continue;
   switch(e.type){
-   case 'gem': m.rotation.y=T*3+e.x; m.position.set(e.x,e.y+.3+Math.sin(T*3+e.x)*.08,0); break;
+   case 'gem': m.rotation.y=Math.sin(T*2.4+e.x)*.75; m.rotation.z=Math.sin(T*1.7+e.x*2)*.12; m.position.set(e.x,e.y+.3+Math.sin(T*3+e.x)*.08,0); break;
    case 'medal': m.rotation.y=T*2.5; m.position.set(e.x,e.y+.5+Math.sin(T*2)*.15,0); break;
    case 'slime': case 'hedge': m.position.set(e.x,e.y,0);
     if(e.ball&&!e.dead){ e.roll=(e.roll||0)-e.vx*dt*2.4; const c=.38; e.md.b.rotation.set(0,0,e.roll); e.md.b.position.set(c*Math.sin(e.roll),c-c*Math.cos(e.roll),0); e.md.b.scale.set(.95,.85,.95); e.md.footL.visible=e.md.footR.visible=false; break; }
@@ -1237,6 +1289,7 @@ function syncVisuals(dt){ T+=dt; const p=G.player; if(!p) return;
    case 'mplat': case 'fplat': m.position.set(e.x+(e.shk||0),e.y+e.h/2,0); break;
   } }
  // player
+ trailFx(p,dt);
  const pm=p.m; pm.g.position.set(p.x,p.y,0); const big=p.power>0?1.42:1; let gs=big*1.12;
  if(p.growT>0){ p.growT-=dt; gs*=(Math.floor(p.growT*20)%2?0.75:1); }
  pm.g.scale.setScalar(gs);
@@ -1313,7 +1366,7 @@ function updHud(force){ hudT-=1; if(!force&&hudT>0) return; hudT=6;
  $('#pTime').classList.toggle('hurry',G.time<60&&G.state==='play'); }
 function showCard(t,s,dur,then){ $('#cardTitle').textContent=t; $('#cardSub').textContent=s||''; $('#card').classList.remove('hidden'); G.state='card'; G.stateT=0; G.cardDur=dur; G.cardThen=then; }
 // world map: nodes are levels, the bonus island opens through the valley's secret exit
-const MAP=[{l:0,x:14,y:66,i:'🌿'},{l:1,x:36,y:46,i:'🔥'},{l:2,x:58,y:68,i:'🌾'},{l:3,x:86,y:36,i:'🏰'},{l:4,x:60,y:20,i:'💎'}];
+const MAP=[{l:0,x:14,y:66,i:'🌿'},{l:1,x:36,y:46,i:'🔥'},{l:2,x:58,y:68,i:'🌾'},{l:3,x:86,y:36,i:'🏰'},{l:4,x:60,y:20,i:'🌠'}];
 const MAP_LINKS=[[0,1],[1,2],[2,3],[2,4,1]];
 const MEDALS_IN=LEVELS.map(d=>{ const b=new LB(d.w,d.h); d.build(b); return b.e.filter(e=>e.type==='medal').length; });
 const MEDALS_ALL=MEDALS_IN.reduce((a,b)=>a+b,0);
@@ -1327,7 +1380,7 @@ function buildMap(){ const bd=$('#mapBoard'); bd.querySelectorAll('.mnode').forE
   d.innerHTML=`<div class="dot">${lk?'🔒':m.i}</div><div class="nm">${LEVELS[m.l].name}</div><div class="st">${'★'.repeat(got)}${'☆'.repeat(Math.max(0,tot-got))}</div>`;
   d.onclick=()=>{ if(lk) return; if(G.mapSel===m.l) startFromMap(); else { G.mapSel=m.l; SFX.play('select'); buildMap(); } }; bd.appendChild(d); }
  const L=LEVELS[G.mapSel]; $('#mapInfo').textContent=L.name+'　星星徽章 '+medalsOf(G.mapSel)+'/'+MEDALS_IN[G.mapSel]+(G.cleared.has(G.mapSel)?'　✔ 已通過':'')+(G.best[G.mapSel]?'　評價 '+'★'.repeat(G.best[G.mapSel])+'☆'.repeat(3-G.best[G.mapSel]):''); }
-function showMap(sel){ G.state='map'; if(sel!==undefined) G.mapSel=sel; Music.stop(); Music.start('grass'); $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); $('#map').classList.remove('hidden'); buildMap(); $('#mapEnd').textContent=endingLine(); saveGame(); }
+function showMap(sel){ G.state='map'; if(sel!==undefined) G.mapSel=sel; Music.stop(); Music.start('grass'); $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); $('#map').classList.remove('hidden'); buildMap(); $('#mapEnd').textContent=endingLine(); $('#mapShop').textContent='🛍️ 星光商店　★'+META.wallet; $('#mapBook').textContent='📒 貼紙簿　'+META.stickers.length+'/'+STICKERS.length; saveGame(); }
 function startFromMap(){ $('#map').classList.add('hidden'); $('#hud').classList.remove('hidden'); if(isTouch) $('#touch').classList.remove('hidden'); G.check=null; enterLevel(G.mapSel); }
 function updMap(){ if(G.state!=='map') return; const order=MAP.filter(m=>G.unlocked.has(m.l)).sort((a,b)=>a.x-b.x).map(m=>m.l); let i=order.indexOf(G.mapSel);
  if(I.hit.right||I.hit.left){ i=clamp(i+(I.hit.right?1:-1),0,order.length-1); if(order[i]!==G.mapSel){ G.mapSel=order[i]; SFX.play('select'); buildMap(); } }
@@ -1335,8 +1388,8 @@ function updMap(){ if(G.state!=='map') return; const order=MAP.filter(m=>G.unloc
 function afterClear(){ const l=G.lvl, secret=G.goal&&G.goal.secret; G.cleared.add(l);
  if(l!==3){ for(const [a,b,sec] of MAP_LINKS) if(a===l&&(!!sec===!!secret)) G.unlocked.add(b); G.mapSel=secret?4:(l+1<4?l+1:l); }
  const gems=Math.min(G.gemGot,G.gemTotal), gemOk=gems>=Math.ceil(G.gemTotal/2), medalOk=G.levelMedals>=G.levelMedalTotal, stars=1+(gemOk?1:0)+(medalOk?1:0);
- G.best[l]=Math.max(G.best[l]||0,stars); saveGame();
- showResult(stars,[['抵達終點',true,''],['寶石收集一半以上',gemOk,gems+' / '+G.gemTotal],['找齊星星徽章',medalOk,Math.min(G.levelMedals,G.levelMedalTotal)+' / '+G.levelMedalTotal]],
+ G.best[l]=Math.max(G.best[l]||0,stars); sticker('first'); if(secret) sticker('secret'); if(stars===3) sticker('perfect'); if(!META.heroes.includes(G.hero)) META.heroes.push(G.hero); if(META.heroes.length>=3) sticker('trio'); saveGame();
+ showResult(stars,[['抵達終點',true,''],['星光收集一半以上',gemOk,gems+' / '+G.gemTotal],['找齊星星徽章',medalOk,Math.min(G.levelMedals,G.levelMedalTotal)+' / '+G.levelMedalTotal]],
   ()=>{ if(l===3){ playStory(finale()); return; } talkOnce('post'+l+(secret?'s':''),secret?POST_SECRET:POST[l],()=>showMap(G.mapSel)); }); }
 function showResult(stars,rows,then){ G.state='msg'; G.resultAt=performance.now(); Music.stop();
  for(const id of ['#hud','#touch','#bossbar']) $(id).classList.add('hidden');
@@ -1344,9 +1397,9 @@ function showResult(stars,rows,then){ G.state='msg'; G.resultAt=performance.now(
  $('#msg').classList.add('result'); $('#msgTitle').textContent=head;
  $('#msgText').innerHTML='<div class="rStars">'+[1,2,3].map(n=>`<span class="${n<=stars?'on':''}" style="--d:${n*.35}s">★</span>`).join('')+'</div>'
   +rows.map(([t,ok,v])=>`<div class="rRow${ok?' ok':''}">${ok?'✅':'⬜'} ${t}<b>${v}</b></div>`).join('')
-  +'<div class="rNote">打倒敵人 '+G.kills+' 隻'+(G.easy?'　🌱 簡單模式':'')+'</div>';
- $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=()=>{ if(performance.now()-G.resultAt<700) return; G.resultAt=0; $('#msg').classList.add('hidden'); $('#msg').classList.remove('result'); G.state='result'; $('#msgBtn').blur(); then(); };
- $('#msg').classList.remove('hidden'); SFX.play('clear'); for(let n=0;n<stars;n++) setTimeout(()=>{ if(G.resultAt) SFX.play('medal'); },350*(n+1)); }
+  +'<div class="rNote">商店星光 ★ '+META.wallet+'　打倒敵人 '+G.kills+' 隻'+(G.easy?'　🌱 簡單模式':'')+'</div>';
+ $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=()=>{ if(performance.now()-G.resultAt<700) return; G.resultAt=0; $('#confetti').innerHTML=''; $('#msg').classList.add('hidden'); $('#msg').classList.remove('result'); G.state='result'; $('#msgBtn').blur(); then(); };
+ $('#msg').classList.remove('hidden'); SFX.play('clear'); confetti(30+stars*30); for(let n=0;n<stars;n++) setTimeout(()=>{ if(!G.resultAt) return; SFX.play('medal'); const m=$('#msgText'); if(!FX.lite&&m.animate) m.animate([{transform:'translate(0,0)'},{transform:'translate(0,9px)'},{transform:'translate(0,-3px)'},{transform:'translate(0,0)'}],{duration:220}); },350*(n+1)+300); }
 function setEasy(v){ G.easy=!!v; store.set('starhop.easy.v1',G.easy); for(const id of ['#modeTitle','#modeMap']){ const b=$(id); b.textContent=G.easy?'難度：簡單 🌱':'難度：一般'; b.classList.toggle('easy',G.easy); }
  $('#modeHint').textContent=G.easy?'簡單模式：不會失敗、沒有時間限制、敵人變慢、可以三段跳':''; saveGame(); }
 for(const id of ['#modeTitle','#modeMap']) $(id).onclick=e=>{ e.currentTarget.blur(); SFX.init(); setEasy(!G.easy); SFX.play('select'); };
@@ -1365,8 +1418,9 @@ function buildSelect(){ const box=$('#cards'); box.innerHTML='';
    +Object.entries(H.stats).map(([k,v])=>`<div class="stat">${k}<i aria-label="${v}/5">${[1,2,3,4,5].map(n=>`<b class="${n<=v?'on':''}"></b>`).join('')}</i></div>`).join('')
    +`<div class="abil"><b>技能　${H.skill}</b>：${H.skillText}<br><b>特長</b>：${H.special}<br><b>弱點</b>：${H.weak}</div></div>`;
   d.onclick=()=>{ SFX.init(); chooseHero(i); }; d.onpointerenter=()=>{ if(!SEL.chosen&&SEL.i!==i){ SEL.i=i; markSelect(); } }; box.appendChild(d); }); }
+function dressCards(){ if(SEL.list) for(const h of SEL.list) dressUp(h.pm); }
 function markSelect(){ [...$('#cards').children].forEach((c,i)=>c.classList.toggle('sel',i===SEL.i)); }
-function showSelect(){ SEL.prev=G.hero; G.state='select'; Music.stop(); Music.start('grass'); for(const id of ['#title','#map','#msg','#hud','#touch','#card']) $(id).classList.add('hidden'); $('#select').classList.remove('hidden'); SEL.i=HERO_IDS.indexOf(G.hero); buildSelect(); unchoose(); I.hit={}; }
+function showSelect(){ SEL.prev=G.hero; G.state='select'; Music.stop(); Music.start('grass'); for(const id of ['#title','#map','#msg','#hud','#touch','#card']) $(id).classList.add('hidden'); $('#select').classList.remove('hidden'); SEL.i=HERO_IDS.indexOf(G.hero); buildSelect(); dressCards(); unchoose(); I.hit={}; }
 function unchoose(){ SEL.chosen=false; $('#select').classList.remove('chosen'); $('#selGo').classList.add('hidden'); $('#selBack').classList.add('hidden'); $('#selSay').textContent=isTouch?'點一張卡片，選擇你的旅人':'← → 選擇，空白鍵 / Enter 決定（也可以直接點卡片）'; $('#selSay').style.color='#fff'; markSelect(); }
 const CHEERS={hoshi:'耶！我跟我的星星準備好了！',luya:'太棒了！森林有救了！',ahui:'好耶！信差阿彗，全速出發！'};
 function chooseHero(i){ if(SEL.chosen&&SEL.i===i) return; SEL.i=i; SEL.chosen=true; SEL.ct=0; G.hero=HERO_IDS[i]; markSelect(); $('#select').classList.add('chosen'); $('#selGo').classList.remove('hidden'); $('#selBack').classList.remove('hidden');
@@ -1406,7 +1460,7 @@ const SAVE_KEY='starhop.save.v1', END_KEY='starhop.endings.v1';
 const store={ get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } },
  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } } };
 let PLAYING=false; // only a started adventure may be written over the save
-function saveGame(){ if(!PLAYING) return;
+function saveGame(){ if(!PLAYING) return; saveMeta();
  store.set(SAVE_KEY,{v:1,hero:G.hero,lives:G.lives,gems:G.gems,score:Math.floor(G.score),mapSel:G.mapSel,best:G.best,medals:[...G.medalsGot],unlocked:[...G.unlocked],cleared:[...G.cleared],seen:[...G.seen]}); }
 function readSave(){ const d=store.get(SAVE_KEY); if(!d||d.v!==1||!Object.prototype.hasOwnProperty.call(HEROES,d.hero)||![d.medals,d.unlocked,d.cleared,d.seen].every(Array.isArray)) return null; return d; }
 const lvlOk=l=>Number.isInteger(l)&&l>=0&&l<LEVELS.length;
@@ -1415,7 +1469,115 @@ function continueGame(){ const d=readSave(); if(!d){ startGame(); return; } SFX.
  G.medalsGot=new Set(d.medals.filter(k=>typeof k==='string')); G.unlocked=new Set([0,...d.unlocked.filter(lvlOk)]); G.cleared=new Set(d.cleared.filter(lvlOk)); G.seen=new Set(d.seen); G.best={}; if(d.best&&typeof d.best==='object') for(const k in d.best) if(lvlOk(+k)) G.best[+k]=clamp(d.best[k]|0,0,3);
  PLAYING=true; $('#tbSkill').textContent=HERO().icon; for(const id of ['#title','#msg','#select']) $(id).classList.add('hidden'); showMap(G.unlocked.has(d.mapSel)?d.mapSel:0); }
 function endingsSeen(){ const e=store.get(END_KEY); return Array.isArray(e)?e:[]; }
-function recordEnding(k){ const e=endingsSeen(); if(!e.includes(k)) store.set(END_KEY,[...e,k]); }
+// ================= star-light shop and sticker book =================
+// Everything here is earned by playing (no payments). It is kept apart from the adventure save,
+// so starting a new adventure keeps the purse, the outfits and the stickers.
+const META_KEY='starhop.meta.v1';
+const SHOP=[
+ {id:'party',kind:'hat',icon:'🎉',name:'派對帽',price:40},{id:'flower',kind:'hat',icon:'🌼',name:'花圈',price:60},
+ {id:'ears',kind:'hat',icon:'🐱',name:'貓耳朵',price:80},{id:'crown',kind:'hat',icon:'👑',name:'小皇冠',price:150},
+ {id:'halo',kind:'hat',icon:'😇',name:'星星光環',price:220},
+ {id:'gold',kind:'trail',icon:'✨',name:'金色星塵',price:50,colors:[0xffe27a,0xffb800,0xffffff],grav:3,up:1},
+ {id:'sakura',kind:'trail',icon:'🌸',name:'櫻花飄落',price:80,colors:[0xff9ec4,0xffc9dd,0xff6fa8],grav:4,up:2},
+ {id:'firefly',kind:'trail',icon:'🟢',name:'螢火蟲',price:100,colors:[0x9dff7a,0xe8ff8a,0x4de0a0],grav:-3,up:0},
+ {id:'rainbow',kind:'trail',icon:'🌈',name:'彩虹尾巴',price:180,colors:[0xff3b3b,0xff9a1f,0xffe21f,0x35d44a,0x2fa8ff,0x9a55ff],grav:0,up:0}];
+const STICKERS=[
+ ['first','👣','第一步','通過任何一關'],['combo','🦶','連踩高手','一次連踩 4 隻敵人'],['bowling','🎳','刺蝟保齡球','用滾動的刺蝟撞倒敵人'],
+ ['glide','🪂','蒲公英飛行','拿到蒲公英在空中滑翔'],['cloud','☁️','雲上旅人','找到星根藤蔓爬上雲層'],['cave','💎','地底探險','走進樹洞下的水晶洞'],
+ ['secret','🗝️','秘密出口','從風車山谷的秘密出口離開'],['perfect','🌟','三星高手','任何一關拿到三顆評價星'],['medals','🎖️','徽章獵人','收集 8 枚星星徽章'],
+ ['rich','💰','星光富翁','累積撿到 300 顆星光'],['boss','⚔️','勇敢挑戰','打敗史萊姆大王'],['home','🏠','星光歸位','看到結局「星光歸位」'],
+ ['friend','💌','一起看星星','看到結局「一起看星星」'],['trio','🤝','三人旅行','三位角色都通過過關卡']];
+const STICKER_BONUS=20;
+function readMeta(){ const d=(()=>{ try{ return JSON.parse(localStorage.getItem(META_KEY)); }catch(e){ return null; } })()||{}; const ids=new Set(SHOP.map(i=>i.id)), list=a=>Array.isArray(a)?a:[];
+ const owned=list(d.owned).filter(i=>ids.has(i)), e=d.equip||{}, worn=(k)=>{ const it=SHOP.find(i=>i.id===e[k]); return it&&it.kind===k&&owned.includes(it.id)?it.id:null; };
+ return {wallet:Math.max(0,d.wallet|0),total:Math.max(0,d.total|0),owned,equip:{hat:worn('hat'),trail:worn('trail')},stickers:list(d.stickers).filter(i=>STICKERS.some(s=>s[0]===i)),heroes:list(d.heroes)}; }
+const META=readMeta();
+function saveMeta(){ try{ localStorage.setItem(META_KEY,JSON.stringify(META)); }catch(e){} }
+function earnLight(n){ if(!PLAYING) return; META.wallet+=n; META.total+=n; if(META.total>=300) sticker('rich'); }
+function sticker(id){ if(!PLAYING||META.stickers.includes(id)) return; const d=STICKERS.find(s=>s[0]===id); if(!d) return;
+ META.stickers.push(id); META.wallet+=STICKER_BONUS; saveMeta(); SFX.play('oneup');
+ const el=$('#stickerToast'); el.innerHTML=`<span>${d[1]}</span><div>獲得貼紙「${d[2]}」<small>星光 +${STICKER_BONUS}</small></div>`; const q=sticker.q=(sticker.q||0)+1; el.classList.add('on'); setTimeout(()=>{ if(sticker.q===q) el.classList.remove('on'); },3200); }
+// ---- hats: little models sitting on the head bone ----
+const HAT_AT={hoshi:[.69,0,1.1],luya:[.50,0,1],ahui:[.42,0,.95]}; // height above the head bone, depth, size
+const HATM={}; const hm=(c,o)=>HATM[c+JSON.stringify(o||0)]||(HATM[c+JSON.stringify(o||0)]=mat(c,o));
+function makeHat(id){ const g=new THREE.Group(), gold=hm(0xffc818,{metalness:.35,roughness:.3,emissive:0x6a4200,emissiveIntensity:.5});
+ if(id==='party'){ M(GEO.cone,hm(0xff4f8a),.15,.36,.15,0,.18,0,g); for(let i=0;i<3;i++){ const r=M(GEO.torus,hm(0x38d6ff),.12-i*.035,.12-i*.035,.12,0,.07+i*.09,0,g); r.rotation.x=Math.PI/2; } M(GEO.sph,hm(0xffe23a),.06,.06,.06,0,.38,0,g); }
+ if(id==='flower'){ const c=[0xff6fa8,0xffffff,0xffd23f,0xb18cff]; for(let i=0;i<12;i++){ const a=i/12*Math.PI*2; M(GEO.sph,hm(c[i%4]),.065,.05,.065,Math.cos(a)*.24,-.04,Math.sin(a)*.24,g); M(GEO.sph,hm(0x4cc94a),.045,.025,.045,Math.cos(a+.26)*.24,-.06,Math.sin(a+.26)*.24,g); } }
+ if(id==='ears'){ for(const x of [-1,1]){ const a=M(GEO.cone,hm(0x3a2a3a),.11,.24,.08,x*.19,.04,0,g); a.rotation.z=-x*.4; const b=M(GEO.cone,hm(0xff9ec4),.06,.15,.04,x*.19,.025,.055,g); b.rotation.z=-x*.4; } }
+ if(id==='crown'){ M(GEO.cyl,gold,.17,.09,.17,0,.04,0,g); for(let i=0;i<6;i++){ const a=i/6*Math.PI*2+Math.PI/2; M(GEO.cone,gold,.055,.14,.055,Math.cos(a)*.13,.14,Math.sin(a)*.13,g); M(GEO.sph,hm(i%2?0x38b8ff:0xff3b5c,{emissive:0x331122}),.028,.028,.028,Math.cos(a)*.17,.045,Math.sin(a)*.17,g); } }
+ if(id==='halo'){ const r=M(GEO.torus,hm(0xffe97a,{emissive:0xffc000,emissiveIntensity:.9}),.25,.25,.25,0,.2,0,g); r.rotation.x=Math.PI/2; for(let i=0;i<3;i++){ const a=i/3*Math.PI*2; M(GEO.star,gold,.1,.1,.1,Math.cos(a)*.25,.2,Math.sin(a)*.25,g); } }
+ return g; }
+function dressUp(pm,hat=META.equip.hat){ if(pm.hat){ pm.head.remove(pm.hat); pm.hat=null; } if(!hat) return; const [y,z,k]=HAT_AT[pm.id], g=makeHat(hat); g.position.set(0,y,z); g.scale.setScalar(k); pm.head.add(g); pm.hat=g; }
+// the equipped trail streams behind a moving player
+function trailFx(p,dt){ const it=SHOP.find(i=>i.id===META.equip.trail); if(!it||p.dead||G.state!=='play') return; if(p.onGround&&Math.abs(p.vx)<2) return;
+ p.trailT=(p.trailT||0)+dt; while(p.trailT>.05){ p.trailT-=.05; p.trailN=(p.trailN||0)+1; burst(p.x-p.face*.35+rand(-.15,.15),p.y+rand(.15,.8),rand(-.2,.2),1,it.colors[p.trailN%it.colors.length],.5,.13,it.grav,.6,it.up); } }
+// ---- shop screen (the traveller turns in the window and tries things on) and sticker book ----
+const SH={sel:0,pm:{},sc:null,cam:null,t:0};
+function openShop(){ if(G.state!=='map') return; G.state='shop'; SH.t=0; for(const id of ['#map']) $(id).classList.add('hidden'); $('#shop').classList.remove('hidden'); I.hit={}; drawShop(); }
+function openBook(){ if(G.state!=='map') return; G.state='book'; $('#map').classList.add('hidden'); $('#book').classList.remove('hidden'); I.hit={};
+ $('#bookCount').textContent=META.stickers.length+' / '+STICKERS.length;
+ $('#bookGrid').innerHTML=STICKERS.map(([id,icon,name,how])=>{ const got=META.stickers.includes(id); return `<div class="stick${got?' got':''}"><span>${got?icon:'？'}</span><b>${name}</b><small>${how}</small></div>`; }).join(''); }
+function closeExtra(){ if(G.state!=='shop'&&G.state!=='book') return; $('#shop').classList.add('hidden'); $('#book').classList.add('hidden'); saveMeta(); showMap(G.mapSel); }
+function shopAction(it){ const owned=META.owned.includes(it.id);
+ if(!owned){ if(META.wallet<it.price){ SFX.play('bump'); $('#shopNote').textContent='還差 '+(it.price-META.wallet)+' 顆星光，再去撿一些！'; return; } META.wallet-=it.price; META.owned.push(it.id); META.equip[it.kind]=it.id; SFX.play('power'); drawShop('買到「'+it.name+'」了！'); }
+ else { const on=META.equip[it.kind]===it.id; META.equip[it.kind]=on?null:it.id; SFX.play('select'); drawShop(on?'脫下了「'+it.name+'」':'換上「'+it.name+'」'); }
+ saveMeta(); }
+function selectItem(i){ SH.sel=(i+SHOP.length)%SHOP.length; SFX.play('select'); drawShop(); }
+function drawShop(note){ const it=SHOP[SH.sel], owned=META.owned.includes(it.id), on=META.equip[it.kind]===it.id;
+ $('#shopWallet').textContent=META.wallet;
+ $('#shopGrid').innerHTML=SHOP.map((x,i)=>{ const o=META.owned.includes(x.id), w=META.equip[x.kind]===x.id; return `<button class="item${i===SH.sel?' sel':''}${w?' worn':''}" data-i="${i}"><span>${x.icon}</span><b>${x.name}</b><small>${w?'使用中':o?'已擁有':'★ '+x.price}</small></button>`; }).join('');
+ $('#shopGrid').querySelectorAll('.item').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(i===SH.sel) shopAction(SHOP[i]); else selectItem(i); });
+ const buy=$('#shopBuy'); buy.textContent=owned?(on?'脫下':'換上'):'用 ★'+it.price+' 兌換'; buy.classList.toggle('alt',!owned&&META.wallet<it.price);
+ $('#shopNote').textContent=note||(it.kind==='trail'?'足跡特效：移動時出現':'帽子：三位角色都能戴'); }
+function updShop(){ if(G.state==='book'){ if(I.hit.jump||I.hit.enter) closeExtra(); return; } if(G.state!=='shop') return;
+ if(I.hit.left||I.hit.right) selectItem(SH.sel+(I.hit.right?1:-1)); else if(I.hit.down) selectItem(SH.sel+3); else if(I.hit.jump||I.hit.enter) shopAction(SHOP[SH.sel]); }
+function renderShop(dt){ SH.t+=dt; const el=$('#shopView'), r=el.getBoundingClientRect();
+ renderer.setScissorTest(false); renderer.setClearColor(0x120c2e,1); renderer.clear(); if(r.width<2) return;
+ if(!SH.sc){ SH.sc=new THREE.Scene(); SH.sc.background=new THREE.Color(0xb9a8ff); SH.sc.add(new THREE.HemisphereLight(0xffffff,0xd8cce8,.72)); const dl=new THREE.DirectionalLight(0xfff6ec,.32); dl.position.set(-2,4,5); SH.sc.add(dl);
+  const disc=new THREE.Mesh(GEO.cyl,hm(0xffe27a,{emissive:0xffc040,emissiveIntensity:.25})); disc.scale.set(.66,.1,.66); disc.position.y=-.06; SH.sc.add(disc); SH.cam=new THREE.PerspectiveCamera(30,1,.1,50); }
+ for(const k in SH.pm) SH.pm[k].g.visible=false;
+ const pm=SH.pm[G.hero]||(SH.pm[G.hero]=(()=>{ const m=makePlayerModel(G.hero); m.ribRoot.visible=false; SH.sc.add(m.g); return m; })()); pm.g.visible=true;
+ const it=SHOP[SH.sel], hat=it.kind==='hat'?it.id:META.equip.hat; if(pm.worn!==hat){ pm.worn=hat; dressUp(pm,hat); }
+ pm.g.rotation.y=Math.sin(SH.t*.9)*.9; for(const e of pm.eyes){ e.lid.visible=false; e.lash.visible=false; }
+ const trail=it.kind==='trail'?it:SHOP.find(i=>i.id===META.equip.trail); if(!SH.dots){ SH.dots=[]; for(let i=0;i<24;i++){ const d=new THREE.Mesh(GEO.star,new THREE.MeshBasicMaterial({color:0xffffff})); SH.sc.add(d); SH.dots.push(d); } }
+ SH.dots.forEach((d,i)=>{ d.visible=!!trail; if(!trail) return; const f=(SH.t*.7+i/24)%1, a=i*2.4; d.material.color.setHex(trail.colors[i%trail.colors.length]); d.position.set(Math.cos(a+SH.t)*(.5+f*.25),trail.grav>0?1.35-f*1.3:.05+f*1.3,Math.sin(a+SH.t)*.4); d.scale.setScalar(.075*(1-f)+.015); d.rotation.z=SH.t*3+i; });
+ const asp=r.width/r.height; SH.cam.aspect=asp; SH.cam.updateProjectionMatrix(); const dist=Math.max(4.1,3/asp); SH.cam.position.set(0,1.25,dist); SH.cam.lookAt(0,.74,0);
+ renderer.setScissorTest(true); renderer.setViewport(r.left,innerHeight-r.bottom,r.width,r.height); renderer.setScissor(r.left,innerHeight-r.bottom,r.width,r.height); renderer.render(SH.sc,SH.cam); renderer.setScissorTest(false); renderer.setViewport(0,0,innerWidth,innerHeight); }
+$('#mapShop').onclick=e=>{ e.currentTarget.blur(); SFX.init(); openShop(); }; $('#mapBook').onclick=e=>{ e.currentTarget.blur(); SFX.init(); openBook(); };
+$('#shopBuy').onclick=e=>{ e.currentTarget.blur(); shopAction(SHOP[SH.sel]); }; for(const id of ['#shopClose','#bookClose']) $(id).onclick=e=>{ e.currentTarget.blur(); closeExtra(); };
+// ================= effects pack =================
+// Big bouncing words, a rising chime for star-light, stars that fly into the counter, star bursts,
+// fireworks and confetti. "減少特效" calms all of it down (on by default if the device asks for less motion).
+const FX={lite:false,kill:0,killAt:0,gem:0,gemAt:0,fire:0,flying:0};
+function setFx(lite){ FX.lite=!!lite; store.set('starhop.fx.v1',FX.lite); document.body.classList.toggle('calm',FX.lite); for(const id of ['#fxTitle','#fxMap']) $(id).textContent=FX.lite?'特效：減少 🍃':'特效：華麗 ✨'; }
+function loadFx(){ const v=store.get('starhop.fx.v1'); setFx(v===null||v===undefined?matchMedia('(prefers-reduced-motion: reduce)').matches:v); }
+function bigWord(text,level=1){ const el=$('#bigWord'); el.textContent=text; el.dataset.lv=Math.min(4,level); el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); }
+function clearFx(){ $('#bigWord').classList.remove('go'); $('#confetti').innerHTML=''; document.querySelectorAll('.flystar').forEach(n=>n.remove()); FX.flying=0; FX.kill=FX.gem=0; }
+// a ring of little stars bursting out of a defeated enemy
+function starPop(x,y,n=7){ if(FX.lite) n=3; const g=new THREE.Group(), bits=[]; for(let i=0;i<n;i++){ const st=M(GEO.star,[MAT.gold,MAT.gem][i%2],.3,.3,.3,0,0,0,g); const a=i/n*Math.PI*2; bits.push({st,vx:Math.cos(a)*5.5,vy:Math.sin(a)*5.5+2}); }
+ const e={type:'starpop',alive:true,x,y,w:0,h:0,t:0,m:g,bits}; g.position.set(x,y,.6); G.ents.push(e); world.add(g); }
+function updStarpop(e,dt){ e.t+=dt; for(const b of e.bits){ b.vy-=14*dt; b.st.position.x+=b.vx*dt; b.st.position.y+=b.vy*dt; b.st.rotation.z+=dt*9; b.st.scale.setScalar(.34*Math.max(0,1-e.t/.6)+.001); } if(e.t>.6){ e.alive=false; world.remove(e.m); } }
+const CHEER_WORDS=['','','超棒！','超強！','太厲害了！','無敵！！'];
+function praise(e){ G.kills++; const now=performance.now(); FX.kill=now-FX.killAt<3200?FX.kill+1:1; FX.killAt=now; if(e) starPop(e.x,e.y+.5,Math.min(11,6+FX.kill));
+ if(FX.kill>=2){ bigWord(CHEER_WORDS[Math.min(5,FX.kill)]+(FX.kill>=3?' ×'+FX.kill:''),FX.kill-1); if(!FX.lite) shake(Math.min(.3,.1+FX.kill*.04)); } else if(G.easy&&G.kills%3===0) bigWord('好厲害！',1);
+ if(!FX.lite) G.hitstop=Math.max(G.hitstop||0,.07); }
+// star-light: each one picked up soon after the last sounds a step higher, and flies up into the counter
+function starChime(x,y){ const now=performance.now(); FX.gem=now-FX.gemAt<900?FX.gem+1:1; FX.gemAt=now; const k=Math.pow(2,Math.min(FX.gem-1,14)/12);
+ SFX.tone(784*k,.07,'square',.06); SFX.tone(1175*k,.16,'triangle',.08,null,.05);
+ if(FX.gem%10===0) bigWord('星光 ×'+FX.gem+'！',Math.min(4,FX.gem/10+1));
+ if(!FX.lite&&FX.flying<14) flyStar(x,y); }
+function flyStar(x,y){ const to=$('#hGems').getBoundingClientRect(); if(!to.width) return; _v.set(x,y+.3,0).project(camera); const sx=(_v.x*.5+.5)*VIEW.w, sy=(-_v.y*.5+.5)*VIEW.h;
+ const el=document.createElement('i'); el.className='flystar'; el.textContent='★'; document.body.appendChild(el); if(!el.animate){ el.remove(); return; } FX.flying++;
+ const tx=to.left+to.width/2, ty=to.top+to.height/2, mx=(sx+tx)/2+60, my=Math.min(sy,ty)-30;
+ el.animate([{transform:`translate(${sx}px,${sy}px) scale(1.5)`},{transform:`translate(${mx}px,${my}px) scale(1.9) rotate(200deg)`,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.7) rotate(430deg)`}],{duration:520,easing:'cubic-bezier(.35,.1,.6,1)',fill:'forwards'}).onfinish=()=>{ el.remove(); FX.flying--;
+  const p=$('#hGems').parentNode; p.classList.remove('bump'); void p.offsetWidth; p.classList.add('bump'); }; }
+const PARTY=[0xff4f6d,0xffd23f,0x58e070,0x38c8ff,0xb66cff,0xff9a3c];
+function firework(x,y){ const c=PARTY[Math.floor(Math.random()*PARTY.length)]; burst(x,y,rand(-1,1),34,c,8,.17,7,1); burst(x,y,0,10,0xffffff,4,.1,4,.7); SFX.noise&&SFX.tone(rand(300,520),.18,'triangle',.05,90); }
+function fireworks(dt,x,y){ if(FX.lite) return; FX.fire-=dt; if(FX.fire>0) return; FX.fire=.22; firework(x+rand(-6,6),y+rand(2,7)); }
+function confetti(n){ const box=$('#confetti'); box.innerHTML=''; if(FX.lite) return; let h=''; const c=['#ff4f6d','#ffd23f','#58e070','#38c8ff','#b66cff','#ff9a3c'];
+ for(let i=0;i<n;i++) h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${c[i%6]};--d:${(Math.random()*1.4).toFixed(2)}s;--t:${(2.2+Math.random()*1.8).toFixed(2)}s;--x:${Math.round(rand(-90,90))}px;--r:${Math.round(rand(360,1100))}deg;width:${6+i%4*2}px;height:${10+i%3*4}px"></i>`; box.innerHTML=h; clearTimeout(confetti.t); confetti.t=setTimeout(()=>box.innerHTML='',5600); }
+for(const id of ['#fxTitle','#fxMap']) $(id).onclick=e=>{ e.currentTarget.blur(); SFX.init(); setFx(!FX.lite); SFX.play('select'); if(!FX.lite){ bigWord('華麗特效！',2); confetti(40); } };
+function recordEnding(k){ sticker(k); const e=endingsSeen(); if(!e.includes(k)) store.set(END_KEY,[...e,k]); }
 function endingLine(){ const e=endingsSeen(); if(!e.length) return ''; return '看過的結局：'+[['home','星光歸位'],['together','一起看星星']].map(([k,n])=>(e.includes(k)?'✅ ':'⬜ ')+n).join('　'); }
 // title screen: with a save, "continue" comes first and starting over needs a second press
 let wipeArmed=false;
@@ -1427,9 +1589,9 @@ function startGame(){ SFX.init(); SEL.from='title'; showSelect(); }
 // leave whatever is going on and go back to the title screen; progress is saved first
 function goHome(){ if(G.state==='select') G.hero=SEL.prev||G.hero;
  if(G.state==='story'&&STORY.key) G.seen.delete(STORY.key); // a talk left half-way is told again next time
- STORY.key=null; STORY.done=null; saveGame(); PLAYING=false;
+ clearFx(); STORY.key=null; STORY.done=null; saveGame(); PLAYING=false;
  Music.stop(); G.state='title'; G.cardThen=null; G.check=null; G.timeScale=1; G.hitstop=0; G.clearDone=0; SEL.chosen=false;
- for(const id of ['#story','#hud','#touch','#map','#card','#msg','#select','#bossbar','#padSet']) $(id).classList.add('hidden');
+ for(const id of ['#story','#hud','#touch','#map','#card','#msg','#select','#bossbar','#padSet','#shop','#book']) $(id).classList.add('hidden');
  G.resultAt=0; $('#msg').classList.remove('result'); for(const k in I.down) I.down[k]=false; I.hit={}; loadLevel(0); $('#hud').classList.add('hidden'); $('#title').classList.remove('hidden'); setupTitle(); }
 for(const id of ['#msgHome','#mapHome','#selHome']) $(id).onclick=e=>{ e.currentTarget.blur(); goHome(); };
 $('#pauseBtn').onclick=e=>{ e.currentTarget.blur(); togglePause(); };
@@ -1437,10 +1599,10 @@ function newGame(){ G.lives=5; G.gems=0; G.score=0; G.check=null; G.medalsGot=ne
 function talkOnce(key,steps,then){ if(G.seen.has(key)||!steps){ then(); return; } G.seen.add(key); STORY.key=key; playStory(steps(),then); }
 function enterLevel(i){ loadLevel(i); const d=LEVELS[i]; talkOnce('pre'+i,PRE[i],()=>showCard(d.name,G.easy?'🌱 簡單模式　慢慢來！':'❤️ × '+G.lives,1.8,()=>{ G.state='play'; Music.start(G.theme.music); })); }
 function restartAfterDeath(){ G.lives--; saveGame(); if(G.lives<=0){ gameOver(); return; } loadLevel(G.lvl); showCard(LEVELS[G.lvl].name,'❤️ × '+G.lives+(G.check&&G.check.lvl===G.lvl?'　從中繼點出發':''),1.4,()=>{ G.state='play'; Music.start(G.theme.music); }); }
-function clearLevel(goal){ G.state='clear'; G.stateT=0; G.goal=goal; Music.stop(); SFX.play('clear'); const p=G.player; p.vx=0; p.dashT=0; p.pound=0; burst(goal.x,goal.y+1.5,0,40,0xd0a0ff,7,.15,0,1); flash(.4); }
+function clearLevel(goal){ bigWord('過關！',3); FX.fire=0; G.state='clear'; G.stateT=0; G.goal=goal; Music.stop(); SFX.play('clear'); const p=G.player; p.vx=0; p.dashT=0; p.pound=0; burst(goal.x,goal.y+1.5,0,40,0xd0a0ff,7,.15,0,1); flash(.4); }
 function gameOver(){ Music.stop(); G.state='msg'; $('#msgTitle').textContent='GAME OVER'; $('#msgText').innerHTML='分數：'+Math.floor(G.score)+'<br>要從這一關重新開始嗎？'; $('#msgBtn').textContent='再挑戰一次！';
  $('#msgBtn').onclick=()=>{ $('#msg').classList.add('hidden'); G.lives=5; G.score=0; G.gems=0; G.check=null; enterLevel(G.lvl); }; $('#msg').classList.remove('hidden'); }
-function winGame(end){ recordEnding(end||'home'); saveGame(); G.state='msg'; $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); const tot=G.medalsGot.size, E=end==='together'?['結局二：一起看星星',HERO().name+'讓星星亮回來，也幫大王找回了朋友。','帶著星光回家']:['結局一：星光歸位',HERO().name+'把星星全部帶回來了！','邀大王一起看星星'];
+function winGame(end){ confetti(120); recordEnding(end||'home'); saveGame(); G.state='msg'; $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); const tot=G.medalsGot.size, E=end==='together'?['結局二：一起看星星',HERO().name+'讓星星亮回來，也幫大王找回了朋友。','帶著星光回家']:['結局一：星光歸位',HERO().name+'把星星全部帶回來了！','邀大王一起看星星'];
  $('#msgTitle').textContent=E[0]; $('#msgText').innerHTML=E[1]+'<br>'+(endingsSeen().length>1?'兩個結局都看過了！':'另一個結局：回地圖再打一次天空要塞，選「'+E[2]+'」。')+'<br>最終分數：<b>'+Math.floor(G.score)+'</b>　星星徽章：<b>'+tot+'/'+MEDALS_ALL+'</b>'+(tot>=MEDALS_ALL?'<br>🌟 全收集！你是真正的星星大師！':'<br>回到地圖，把 '+MEDALS_ALL+' 枚星星徽章全部找出來吧！（提示：風車山谷有秘密出口）');
  $('#msgBtn').textContent='回到地圖'; $('#msgBtn').onclick=()=>{ $('#msg').classList.add('hidden'); showMap(3); }; $('#msg').classList.remove('hidden'); SFX.play('clear'); }
 function togglePause(){ if(G.state==='play'){ G.state='pause'; Music.stop(); $('#msgTitle').textContent='暫停'; $('#msgText').textContent='按 P 或 Esc 繼續'; $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=togglePause; $('#msg').classList.remove('hidden'); }
@@ -1463,7 +1625,7 @@ function introPages(){ const home={hoshi:'星屑星上，小星擦了一整晚�
   pic('intro3','星根一天比一天暗。大家抬起頭，天空卻什麼也沒有。'),
   pic('home_'+G.hero,home,{fig:true,auto:4})]; }
 const PRE=[
- ()=>[N('晴空草原。以前這裡的晚上，星光亮得可以看書。'), H('天上少了好多星星……跟著地上的寶石走走看！','草在小聲說話：史萊姆往洞窟那邊去了。','送信要趕路！這片草原，我三分鐘跑完。')],
+ ()=>[N('晴空草原。以前這裡的晚上，星光亮得可以看書。'), H('天上少了好多星星……跟著地上的星光走走看！','草在小聲說話：史萊姆往洞窟那邊去了。','送信要趕路！這片草原，我三分鐘跑完。')],
  ()=>[N('熔岩洞窟。星根從這裡鑽進地底，被燙得發紅。'), H('好熱！小心腳下，掉下去就糟了。','這裡沒有植物……我沒辦法回血，得小心一點。','熱氣撲臉！我煞車不靈，得提早停。')],
  ()=>[N('風車山谷。風裡帶著星光的味道，樹洞裡好像藏著秘密。'), H('風好大！抓著蒲公英應該能飛過去。','老樹說，有些樹洞通往別的地方。','順風！這種天氣最適合送信。')],
  ()=>[N('天空要塞。被偷走的星光，在塔頂堆成了一座小山。'), H('最後一關了。走吧，我的星星！','我聽見了，星根就在上面喘氣。','走了七十年的路，就剩這一段。')],
@@ -1544,6 +1706,7 @@ function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last
  fitView();
  pollPad();
  if(G.state==='select'){ updSelect(); I.hit={}; if(G.state==='select'){ renderSelect(dt); return; } }
+ if(G.state==='shop'||G.state==='book'){ updShop(); I.hit={}; if(G.state==='shop'){ renderShop(dt); return; } if(G.state==='book') return; }
  updMap();
  updStory(dt);
  if(G.state==='msg'&&G.resultAt&&I.hit.jump) $('#msgBtn').click();
@@ -1554,7 +1717,7 @@ function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last
  } else { I.hit={}; acc=0; }
  if(G.state==='dying'){ const p=G.player; p.deadT+=dt; G.stateT+=dt; if(p.deadT>.45){ p.vy-=45*dt; p.y+=p.vy*dt; } if(G.stateT>2.4) restartAfterDeath(); }
  if(G.state==='card'){ G.stateT+=dt; if(G.stateT>G.cardDur){ $('#card').classList.add('hidden'); const f=G.cardThen; G.cardThen=null; f&&f(); } }
- if(G.state==='clear'){ G.stateT+=dt; const p=G.player, g=G.goal; p.x=lerp(p.x,g.x,dt*4); p.y=lerp(p.y,g.y+1,dt*3); p.m.g.rotation.y+=dt*10; p.m.g.scale.multiplyScalar(Math.max(0,1-G.stateT*.6));
+ if(G.state==='clear'){ G.stateT+=dt; const p=G.player, g=G.goal; fireworks(dt,g.x,g.y); p.x=lerp(p.x,g.x,dt*4); p.y=lerp(p.y,g.y+1,dt*3); p.m.g.rotation.y+=dt*10; p.m.g.scale.multiplyScalar(Math.max(0,1-G.stateT*.6));
   if(G.easy&&G.stateT>1.2) G.time=0;
   if(G.stateT>1.2&&G.time>0){ const n=Math.min(G.time,Math.max(1,Math.ceil(dt*200))); G.time-=n; G.score+=n*10; if(Math.random()<.5) SFX.play('tick'); }
   if(G.stateT>1.2&&G.time<=0&&!G.clearDone){ G.clearDone=G.stateT; }
@@ -1566,7 +1729,7 @@ function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last
  updCamera(dt,G.state==='title');
  if(G.state==='play') updHud();
  renderer.render(scene,camera); }
-unpackAssets().then(()=>{ setEasy(store.get('starhop.easy.v1')); loadLevel(0); setupTitle(); $('#startBtn').disabled=false; last=performance.now(); requestAnimationFrame(frame); });
+unpackAssets().then(()=>{ setEasy(store.get('starhop.easy.v1')); loadFx(); loadLevel(0); setupTitle(); $('#startBtn').disabled=false; last=performance.now(); requestAnimationFrame(frame); });
 </script>
 </body>
 </html>
