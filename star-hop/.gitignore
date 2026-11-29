@@ -2,3 +2,4 @@
 models/*_raw.glb
 _test/
 __pycache__/
+_slim/

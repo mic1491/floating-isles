@@ -1,4 +1,18 @@
 <!doctype html>
+<!--
+【給要修改這個遊戲的 AI 和人】
+整個遊戲就在這一個檔。檔案約 2.2 MB，其中約 2 MB 是三行 base64 資料，
+行首分別是 BG（背景圖）、PACK（3D 角色與敵人）、ART（劇情圖片）。
+請不要整個讀進來：讀取、搜尋、顯示差異時避開這三行，修改時也原封不動保留。
+・程式用「// ================= 區塊名 =================」分段，行號會變，請搜尋名稱。
+・關卡 const LEVELS（座標單位是格，y 向上）、角色數值 const HEROES、劇情 STORY 區塊、
+  音樂 MUSIC 區塊、顏色 const THEMES、鏡頭 function updCamera、手機按鈕在 <style> 的 #touch。
+・前四關依序、索引 3 是魔王關、索引 4 是獎勵關，這些寫死在 MAP 與 afterClear。
+・程式一行常常很長，不要在一行中間插入 // 註解，後半行會失效。
+・改完用瀏覽器打開實際玩一遍（需要網路載入 Three.js），主控台不應有錯誤。
+完整說明與檢查工具：原始碼資料夾的 AGENTS.md 和 tools/game.py。
+分享改版前請注意：主角小星的模型以 Tripo 免費方案生成，不可商用。
+-->
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
