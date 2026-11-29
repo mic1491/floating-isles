@@ -105,22 +105,22 @@ canvas{display:block}
 #msg .msgText{font-size:20px;font-weight:700;margin:20px 0 0}
 #pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .pop{position:absolute;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 0 #000,0 0 6px #000;white-space:nowrap}
-#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(242*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(262*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touch .tb{position:absolute;box-sizing:border-box;margin-bottom:var(--sb);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:calc(28*var(--u));text-shadow:0 2px 0 #000;pointer-events:none}
 #touch .tb.on,#touch .pad span.on{background:rgba(255,214,70,.6)}#touch .tb.off{display:none}
-#tbPad{left:calc(10*var(--u) + env(safe-area-inset-left,0px));bottom:calc(90*var(--u));width:calc(172*var(--u));height:calc(96*var(--u));border-radius:999px!important;overflow:hidden}
+#tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(66*var(--u));width:calc(160*var(--u));height:calc(92*var(--u));border-radius:999px!important;overflow:hidden}
 #tbPad span{flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:calc(36*var(--u))}#tbPad span+span{border-left:2px solid rgba(255,255,255,.35)}
-#tbDown{left:calc(63*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u));width:calc(66*var(--u));height:calc(66*var(--u))}
+#tbDown{left:calc(60*var(--u) + env(safe-area-inset-left,0px));bottom:calc(5*var(--u));width:calc(56*var(--u));height:calc(56*var(--u))}
 #tbJump,#tbDash,#tbSkill,#tbFire{margin-right:env(safe-area-inset-right,0px);flex-direction:column;line-height:1.05}
-#tbJump{right:calc(12*var(--u));bottom:calc(38*var(--u));width:calc(106*var(--u));height:calc(106*var(--u));font-size:calc(38*var(--u))!important;background:rgba(40,150,90,.5)!important}
-#tbDash{right:calc(128*var(--u));bottom:calc(12*var(--u));width:calc(76*var(--u));height:calc(76*var(--u))}
-#tbSkill{right:calc(30*var(--u));bottom:calc(156*var(--u));width:calc(78*var(--u));height:calc(78*var(--u));background:rgba(190,120,20,.5)!important}
+#tbJump{right:calc(8*var(--u));bottom:calc(60*var(--u));width:calc(104*var(--u));height:calc(104*var(--u));font-size:calc(38*var(--u))!important;background:rgba(40,150,90,.5)!important}
+#tbDash{right:calc(124*var(--u));bottom:calc(72*var(--u));width:calc(80*var(--u));height:calc(80*var(--u))}
+#tbSkill{right:calc(22*var(--u));bottom:calc(176*var(--u));width:calc(76*var(--u));height:calc(76*var(--u));background:rgba(190,120,20,.5)!important}
 #tbSkill::after{content:'技能';font-size:calc(12*var(--u))}
-#tbFire{right:calc(124*var(--u));bottom:calc(110*var(--u));width:calc(66*var(--u));height:calc(66*var(--u));font-size:calc(22*var(--u))!important}
+#tbFire{right:calc(132*var(--u));bottom:calc(168*var(--u));width:calc(64*var(--u));height:calc(64*var(--u));font-size:calc(22*var(--u))!important}
 #tbJump.on,#tbSkill.on{background:rgba(255,214,70,.75)!important}
-/* held upright: the game sits in the upper part of the screen and the controls get their own deck below it */
-@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(250*var(--u) + var(--sb));background:linear-gradient(#2a2060,#120c2e);border-top:3px solid rgba(255,255,255,.25)}
- #touch .tb{background:rgba(255,255,255,.13)}}
+/* held upright: the picture fills the whole screen and the buttons float over the bottom of it */
+@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(262*var(--u) + var(--sb));background:linear-gradient(transparent,rgba(12,8,36,.22))}
+ #touch .tb{background:rgba(14,10,40,.34);border-color:rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}}
 body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
 body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
 body.touch #bossbar{top:62px;bottom:auto}
@@ -283,10 +283,9 @@ const sun=new THREE.DirectionalLight(0xffffff,0.9); sun.castShadow=true; sun.sha
 Object.assign(sun.shadow.camera,{left:-28,right:28,top:18,bottom:-18,near:1,far:90}); sun.shadow.bias=-0.0006;
 scene.add(sun); scene.add(sun.target);
 let world=new THREE.Group(); scene.add(world);
-// the picture normally fills the window; held upright with the controls showing, it stops above the control deck
+// the picture always fills the window (upright, the touch buttons float over its lower part)
 const VIEW={w:innerWidth,h:innerHeight};
-function fitView(){ const d=document.getElementById('touch'), split=!d.classList.contains('hidden')&&innerHeight>innerWidth, w=innerWidth, h=split?Math.max(200,innerHeight-d.offsetHeight):innerHeight;
- if(w===VIEW.w&&h===VIEW.h) return; VIEW.w=w; VIEW.h=h; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+function fitView(){ const w=innerWidth, h=innerHeight; if(w===VIEW.w&&h===VIEW.h) return; VIEW.w=w; VIEW.h=h; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
 addEventListener('resize',()=>fitView());
 
 function cTex(draw,w=64,h=w){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); draw(g,w,h); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
@@ -642,6 +641,8 @@ function buildTiles(TM){
  const mk=(arr,geo,m,fn,shadow=true)=>{ if(!arr.length) return null; const im=new THREE.InstancedMesh(geo,m,arr.length); arr.forEach((a,i)=>{ fn(_m4,a[0],a[1],i); im.setMatrixAt(i,_m4); }); im.castShadow=shadow; im.receiveShadow=true; world.add(im); return im; };
  mk(L['#'],GEO.tile,TM.dirt,(m,x,y)=>m.makeTranslation(x+.5,y+.5,0));
  mk(caps,GEO.cap,TM.cap,(m,x,y)=>m.makeTranslation(x+.5,y+.88,0));
+ const deep=[]; for(let x=0;x<W;x++){ const c=G.tiles[0][x]; if(c==='#'||c==='S'||c==='L') for(let y=-1;y>=-18;y--) deep.push([x,y]); }
+ G.under=mk(deep,GEO.tile,TM.dirt,(m,x,y)=>m.makeTranslation(x+.5,y+.5,0),false); if(G.under){ G.under.receiveShadow=false; G.under.visible=VIEW.w<VIEW.h; }
  mk(L['S'],GEO.tile,TM.stone,(m,x,y)=>m.makeTranslation(x+.5,y+.5,0));
  if(G.theme.plank==='cloud') mk(L['-'],GEO.sph,TM.plank,(m,x,y,i)=>{ _v.set(x+.5,y+.82,0); _s.set(.72,.28+(i%3)*.03,.9); _q.identity(); m.compose(_v,_q,_s); });
  else mk(L['-'],GEO.box,TM.plank,(m,x,y)=>{ _v.set(x+.5,y+.85,0); _s.set(1.02,.28,1.6); _q.identity(); m.compose(_v,_q,_s); });
@@ -1151,15 +1152,17 @@ function syncVisuals(dt){ T+=dt; const p=G.player; if(!p) return;
  pm.glow.visible=p.power===2||(p.rushT>0&&!p.dead);
  if(pm.glow.visible) pm.glow.material.opacity=p.rushT>0?.95:.45+Math.sin(T*10)*.25;
 }
-function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=VIEW.w/VIEW.h; const dist=aspect<1?clamp(5.5/(Math.tan(20*Math.PI/180)*aspect),19,28):clamp(16*Math.max(1,1.35/aspect),16,30); // upright: closer, about 11 tiles wide
+function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=VIEW.w/VIEW.h; const dist=aspect<1?clamp(5.5/(Math.tan(20*Math.PI/180)*aspect),19,34):clamp(16*Math.max(1,1.35/aspect),16,30); // upright: closer, about 11 tiles wide
  const halfH=Math.tan(20*Math.PI/180)*dist, halfW=halfH*aspect;
  let tx,ty;
  if(auto){ tx=c.x+dt*3; if(tx>G.W-halfW) tx=halfW; c.x=tx; ty=6; }
  else { c.la=lerp(c.la,p.face*2.2+p.vx*.15,dt*2); tx=p.x+c.la; ty=p.dead?c.y:p.y+1.5; c.x=lerp(c.x,tx,Math.min(1,dt*5)); c.y=lerp(c.y,ty,Math.min(1,dt*3.5)); }
  const AR=G.area; let minX=(AR?AR[0]:0)+halfW-.5, maxX=(AR?AR[1]+1:G.W)-halfW+.5; if(G.bossOn&&G.def.arenaGate) minX=Math.max(minX,G.def.arenaGate+halfW-.5);
- c.x=maxX>minX?clamp(c.x,minX,maxX):(AR?(AR[0]+AR[1]+1)/2:G.W/2); c.y=Math.max(c.y,G.theme.camMinY); if(G.H) c.y=Math.min(c.y,G.H-halfH+1);
+ if(aspect>=1&&!$('#touch').classList.contains('hidden')) minX-=halfW*.36; // sideways on a phone: leave room so the start is not under the left buttons
+ c.x=maxX>minX?clamp(c.x,minX,maxX):(AR?(AR[0]+AR[1]+1)/2:G.W/2); if(aspect<1) c.y=Math.max(c.y,2.5); else { c.y=Math.max(c.y,G.theme.camMinY); if(G.H) c.y=Math.min(c.y,G.H-halfH+1); } // upright: always follow the player
  G.shake=Math.max(0,G.shake-dt); const sh=G.shake*G.shake*3, sx=(Math.random()-.5)*sh, sy=(Math.random()-.5)*sh;
- const lift=aspect<1?Math.max(0,halfH-6):0; // a tall view looks higher, so it is not half dirt
+ // upright: the player's feet sit two thirds down, so the earth takes the bottom third (under the buttons)
+ const lift=aspect<1?halfH/3-1.9:0; if(G.under) G.under.visible=aspect<1;
  camera.position.set(c.x+sx,c.y+3.6+lift+sy,dist); camera.lookAt(c.x+sx*.5,c.y+.4+lift,0); placeBackdrop(dist,c.y+3.6+lift,c.y+.4+lift,c.x);
  sun.position.set(c.x-12,c.y+30,22); sun.target.position.set(c.x,c.y,0); }
 
