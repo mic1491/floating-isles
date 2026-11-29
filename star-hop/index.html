@@ -244,8 +244,8 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
     <b>空白鍵 / Z / ↑</b><span>跳躍（按越久跳越高；空中再按一次＝翻滾二段跳）</span>
     <b>X / Shift</b><span>衝刺（撞碎磚牆、撞飛敵人！）</span>
     <b>空中按 ↓ / S</b><span>重踩（踩碎磚塊、震飛周圍敵人）</span>
-    <b>V / E</b><span>角色技能（星星彈／藤蔓鞭／彗尾衝撞）</span>
-    <b>C / F</b><span>發射火球（吃到火焰水晶後）</span>
+    <b>滑鼠左鍵 / V / E</b><span>角色技能（星星彈／藤蔓鞭／彗尾衝撞）</span>
+    <b>滑鼠右鍵 / C / F</b><span>發射火球（吃到火焰水晶後）</span>
     <b>↓ / S（站在樹洞前）</b><span>進入秘密樹洞</span>
     <b>☀️🌙 開關方塊</b><span>頂一下切換太陽／月亮方塊；蒲公英＝空中按住跳躍滑翔</span>
     <b>P / Esc</b><span>暫停　<b>M</b> 靜音</span>
@@ -552,7 +552,16 @@ addEventListener('keydown',e=>{ const k=KEYMAP[e.code]; if(k){ e.preventDefault(
  if(e.code==='Enter'){ if(G.state==='title'){ if(!e.repeat){ e.preventDefault(); readSave()?continueGame():startGame(); I.hit={}; } } else if(G.state==='msg') $('#msgBtn').click(); }
  if(e.code==='Escape'&&(G.state==='shop'||G.state==='book')) closeExtra(); else if(e.code==='Escape'&&G.state==='padset') closePadSet(); else if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
 addEventListener('keyup',e=>{ const k=KEYMAP[e.code]; if(k) setKey(k,false); });
-addEventListener('blur',()=>{ for(const k in I.down) I.down[k]=false; });
+// mouse: the left button fires the skill and the right button throws fireballs, so one hand can stay on the moving keys; menus and on-screen buttons keep their own clicks.
+// A second button pressed while the first is held arrives as pointermove, so all three events are read.
+const MOUSE=[{k:'star',button:0,bit:1,on:false},{k:'fire',button:2,bit:2,on:false}];
+function mouseKeys(e){ if(e.pointerType!=='mouse') return;
+ for(const m of MOUSE){ const down=!!(e.buttons&m.bit);
+  if(down&&!m.on&&e.button===m.button&&G.state==='play'&&!e.target.closest('button,#touch')){ e.preventDefault(); SFX.init(); m.on=true; setKey(m.k,true); }
+  else if(!down&&m.on){ m.on=false; setKey(m.k,false); } } }
+for(const t of ['pointerdown','pointermove','pointerup']) addEventListener(t,mouseKeys);
+for(const t of ['pointercancel','blur']) addEventListener(t,()=>{ for(const m of MOUSE) if(m.on){ m.on=false; setKey(m.k,false); } });
+addEventListener('contextmenu',e=>{ if(G.state==='play'||G.state==='pause') e.preventDefault(); });
 // touch deck: each finger presses whatever is under it now, with generous hit areas; sliding switches buttons
 const deckEl=document.getElementById('touch'), fingers=new Map(); let touching=new Set();
 function keyAt(x,y){ let best=null, bd=1.35;
