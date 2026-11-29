@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>星星大冒險</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
@@ -105,10 +105,40 @@ canvas{display:block}
 #msg .msgText{font-size:20px;font-weight:700;margin:20px 0 0}
 #pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .pop{position:absolute;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 0 #000,0 0 6px #000;white-space:nowrap}
-#touch{position:fixed;inset:auto 0 0 0;height:160px;z-index:6;pointer-events:none}
-#touch .tb{position:absolute;pointer-events:auto;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.5);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 #000}
-#touch .tb.on{background:rgba(255,220,80,.45)}
-#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3;transition:opacity .3s}
+#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(242*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch .tb{position:absolute;box-sizing:border-box;margin-bottom:var(--sb);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:calc(28*var(--u));text-shadow:0 2px 0 #000;pointer-events:none}
+#touch .tb.on,#touch .pad span.on{background:rgba(255,214,70,.6)}#touch .tb.off{display:none}
+#tbPad{left:calc(10*var(--u) + env(safe-area-inset-left,0px));bottom:calc(90*var(--u));width:calc(172*var(--u));height:calc(96*var(--u));border-radius:999px!important;overflow:hidden}
+#tbPad span{flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:calc(36*var(--u))}#tbPad span+span{border-left:2px solid rgba(255,255,255,.35)}
+#tbDown{left:calc(63*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u));width:calc(66*var(--u));height:calc(66*var(--u))}
+#tbJump,#tbDash,#tbSkill,#tbFire{margin-right:env(safe-area-inset-right,0px);flex-direction:column;line-height:1.05}
+#tbJump{right:calc(12*var(--u));bottom:calc(38*var(--u));width:calc(106*var(--u));height:calc(106*var(--u));font-size:calc(38*var(--u))!important;background:rgba(40,150,90,.5)!important}
+#tbDash{right:calc(128*var(--u));bottom:calc(12*var(--u));width:calc(76*var(--u));height:calc(76*var(--u))}
+#tbSkill{right:calc(30*var(--u));bottom:calc(156*var(--u));width:calc(78*var(--u));height:calc(78*var(--u));background:rgba(190,120,20,.5)!important}
+#tbSkill::after{content:'技能';font-size:calc(12*var(--u))}
+#tbFire{right:calc(124*var(--u));bottom:calc(110*var(--u));width:calc(66*var(--u));height:calc(66*var(--u));font-size:calc(22*var(--u))!important}
+#tbJump.on,#tbSkill.on{background:rgba(255,214,70,.75)!important}
+/* held upright: the game sits in the upper part of the screen and the controls get their own deck below it */
+@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(250*var(--u) + var(--sb));background:linear-gradient(#2a2060,#120c2e);border-top:3px solid rgba(255,255,255,.25)}
+ #touch .tb{background:rgba(255,255,255,.13)}}
+body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
+body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
+body.touch #bossbar{top:62px;bottom:auto}
+@media (max-height:520px){.homeBtn{top:3px;padding:3px 10px;font-size:11px}body.touch #select .cards{margin-top:10px}}
+.touchTip{display:none;margin-top:10px;font-size:14px;font-weight:800;color:#7ff3e6}body.touch .touchTip{display:block}
+@media (max-width:520px){#hud{gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 4px 6px}.pill{font-size:13px;padding:2px 7px;border-width:1px;gap:3px}.pill .i{font-size:12px}}
+@media (orientation:portrait) and (max-width:700px){
+ #select{padding:8px 8px 12px}.selTitle{font-size:21px;margin-top:34px;letter-spacing:1px}.cards{flex-direction:column;gap:8px;margin-top:8px;align-items:center}
+ .hcard{flex:0 0 auto;flex-direction:row;width:100%;max-width:460px;height:calc((100vh - 205px)/3);min-height:150px}
+ .hcard .face{width:36%;height:auto;min-height:0;flex:0 0 36%}.hcard .face::after{border-radius:18px 0 0 18px}
+ .hcard .info{display:block;padding:5px 8px;overflow:hidden}.hcard p{display:none}.hcard .home{display:block;font-size:11px}.hcard h2{font-size:18px}
+ .stat{display:inline-grid;width:49%;grid-template-columns:2.3em 1fr;font-size:10px;gap:3px;margin:1px 0}.stat i{gap:1px;padding-right:5px}.stat b{height:6px}
+ .abil{font-size:10.5px;line-height:1.4;margin-top:2px}.selSay{font-size:15px;width:100%}.selBar{min-height:78px;gap:8px 14px}.selBar .btn{margin:0 0 6px;font-size:18px;padding:8px 22px}
+ #mapBoard{aspect-ratio:100/118;width:94vw}
+ #story.pic #stImg{top:11%;height:54%;animation:pano 9s ease-in-out forwards}
+ @keyframes pano{from{opacity:0;object-position:12% 50%}8%{opacity:1}to{opacity:1;object-position:88% 50%}}
+ #stFig{bottom:36%;height:34vh}.stBox{min-height:150px;padding:10px 28px 10px 12px;gap:10px}#stFace{width:64px;height:64px}#stChoice{bottom:calc(max(14px,3vh) + 170px);flex-direction:column;align-items:center;gap:14px}
+}
 #mute{position:fixed;right:12px;bottom:12px;z-index:7;font-size:22px;background:rgba(0,0,0,.4);color:#fff;border:0;border-radius:50%;width:42px;height:42px;cursor:pointer}
 </style>
 </head>
@@ -141,7 +171,7 @@ canvas{display:block}
     <b>☀️🌙 開關方塊</b><span>頂一下切換太陽／月亮方塊；蒲公英＝空中按住跳躍滑翔</span>
     <b>P / Esc</b><span>暫停　<b>M</b> 靜音</span>
   </div>
-  <button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
+  <div class="touchTip">手機玩：下方按鈕操作，直拿、橫拿都可以</div><button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
 </div>
 
 <div id="select" class="screen hidden"><button class="homeBtn" id="selHome">🏠 回主畫面</button><div class="selTitle">選擇你的星星旅人</div><div class="cards" id="cards"></div>
@@ -155,13 +185,12 @@ canvas{display:block}
 <div id="msg" class="screen hidden"><h1 id="msgTitle"></h1><div id="msgText" class="msgText"></div><button class="btn" id="msgBtn">再來一次</button><button class="btn alt" id="msgHome">🏠 回主畫面</button></div>
 
 <div id="touch" class="hidden">
-  <div class="tb" data-k="left" style="left:16px;bottom:40px">◀</div>
-  <div class="tb" data-k="right" style="left:104px;bottom:40px">▶</div>
-  <div class="tb" data-k="down" style="left:60px;bottom:118px;width:56px;height:56px;font-size:18px">▼</div>
-  <div class="tb" id="tbSkill" data-k="star" style="right:188px;bottom:104px;width:64px;height:64px;font-size:28px">★</div>
-  <div class="tb" data-k="fire" style="right:188px;bottom:30px;width:60px;height:60px;font-size:18px">火</div>
-  <div class="tb" data-k="dash" style="right:104px;bottom:30px">衝</div>
-  <div class="tb" data-k="jump" style="right:16px;bottom:60px;width:84px;height:84px">跳</div>
+  <div class="tb pad" id="tbPad"><span data-k="left">◀</span><span data-k="right">▶</span></div>
+  <div class="tb" id="tbDown" data-k="down">▼</div>
+  <div class="tb" id="tbJump" data-k="jump">跳</div>
+  <div class="tb" id="tbDash" data-k="dash">衝</div>
+  <div class="tb" id="tbSkill" data-k="star">★</div>
+  <div class="tb off" id="tbFire" data-k="fire">火</div>
 </div>
 <button id="mute" title="靜音 (M)">🔊</button>
 
@@ -254,7 +283,11 @@ const sun=new THREE.DirectionalLight(0xffffff,0.9); sun.castShadow=true; sun.sha
 Object.assign(sun.shadow.camera,{left:-28,right:28,top:18,bottom:-18,near:1,far:90}); sun.shadow.bias=-0.0006;
 scene.add(sun); scene.add(sun.target);
 let world=new THREE.Group(); scene.add(world);
-addEventListener('resize',()=>{ renderer.setSize(innerWidth,innerHeight); camera.aspect=innerWidth/innerHeight; camera.updateProjectionMatrix(); });
+// the picture normally fills the window; held upright with the controls showing, it stops above the control deck
+const VIEW={w:innerWidth,h:innerHeight};
+function fitView(){ const d=document.getElementById('touch'), split=!d.classList.contains('hidden')&&innerHeight>innerWidth, w=innerWidth, h=split?Math.max(200,innerHeight-d.offsetHeight):innerHeight;
+ if(w===VIEW.w&&h===VIEW.h) return; VIEW.w=w; VIEW.h=h; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+addEventListener('resize',()=>fitView());
 
 function cTex(draw,w=64,h=w){ const c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'); draw(g,w,h); const t=new THREE.CanvasTexture(c); t.anisotropy=4; return t; }
 function speckle(base,dark,light,seed,border=true){ return cTex((g,s)=>{ g.fillStyle=base; g.fillRect(0,0,s,s); const r=rng(seed); for(let i=0;i<80;i++){ g.fillStyle=r()<.5?dark:light; const z=2+r()*6; g.fillRect(r()*s,r()*s,z,z*0.7);} if(border){ g.strokeStyle='rgba(0,0,0,.2)'; g.lineWidth=3; g.strokeRect(1.5,1.5,s-3,s-3);} }); }
@@ -329,7 +362,7 @@ function updParts(dt){ for(let i=parts.length-1;i>=0;i--){ const p=parts[i]; p.l
 const popsEl=$('#pops'); let pops=[];
 function popText(txt,x,y,color='#fff',size=20){ const el=document.createElement('div'); el.className='pop'; el.textContent=txt; el.style.color=color; el.style.fontSize=size+'px'; popsEl.appendChild(el); pops.push({el,x,y,t:0}); }
 function updPops(dt){ for(let i=pops.length-1;i>=0;i--){ const p=pops[i]; p.t+=dt; p.y+=dt*1.6; _v.set(p.x,p.y,0).project(camera);
- const sx=(_v.x*.5+.5)*innerWidth, sy=(-_v.y*.5+.5)*innerHeight; p.el.style.transform=`translate(${sx}px,${sy}px) translate(-50%,-50%)`; p.el.style.opacity=1-Math.max(0,p.t-0.6)/0.4;
+ const sx=(_v.x*.5+.5)*VIEW.w, sy=(-_v.y*.5+.5)*VIEW.h; p.el.style.transform=`translate(${sx}px,${sy}px) translate(-50%,-50%)`; p.el.style.opacity=1-Math.max(0,p.t-0.6)/0.4;
  if(p.t>1){ p.el.remove(); pops.splice(i,1); } } }
 
 // ================= input =================
@@ -341,10 +374,23 @@ addEventListener('keydown',e=>{ const k=KEYMAP[e.code]; if(k){ e.preventDefault(
  if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
 addEventListener('keyup',e=>{ const k=KEYMAP[e.code]; if(k) setKey(k,false); });
 addEventListener('blur',()=>{ for(const k in I.down) I.down[k]=false; });
-document.querySelectorAll('#touch .tb').forEach(b=>{ const k=b.dataset.k;
- const on=e=>{ e.preventDefault(); SFX.init(); setKey(k,true); b.classList.add('on'); }, off=e=>{ e.preventDefault(); setKey(k,false); b.classList.remove('on'); };
- b.addEventListener('pointerdown',on); b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('pointerleave',off); });
+// touch deck: each finger presses whatever is under it now, with generous hit areas; sliding switches buttons
+const deckEl=document.getElementById('touch'), fingers=new Map(); let touching=new Set();
+function keyAt(x,y){ let best=null, bd=1.35;
+ for(const b of deckEl.querySelectorAll('.tb:not(.off)')){ const r=b.getBoundingClientRect(); if(!r.width) continue; const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  if(b.id==='tbPad'){ const d=Math.max(Math.abs(x-cx)/(r.width/2+14),Math.abs(y-cy)/(r.height/2+14)); if(d<=1&&d<bd){ bd=d; best=x<cx?'left':'right'; } }
+  else { const d=Math.hypot(x-cx,y-cy)/(r.width/2); if(d<bd){ bd=d; best=b.dataset.k; } } }
+ return best; }
+function pressFingers(){ const now=new Set([...fingers.values()].filter(Boolean));
+ for(const k of now) if(!touching.has(k)) setKey(k,true); for(const k of touching) if(!now.has(k)) setKey(k,false); touching=now;
+ deckEl.querySelectorAll('[data-k]').forEach(el=>el.classList.toggle('on',now.has(el.dataset.k))); }
+function dropFingers(){ fingers.clear(); pressFingers(); }
+deckEl.addEventListener('pointerdown',e=>{ e.preventDefault(); SFX.init(); fingers.set(e.pointerId,keyAt(e.clientX,e.clientY)); pressFingers(); });
+addEventListener('pointermove',e=>{ if(!fingers.has(e.pointerId)) return; const k=keyAt(e.clientX,e.clientY); if(k!==fingers.get(e.pointerId)){ fingers.set(e.pointerId,k); pressFingers(); } });
+for(const t of ['pointerup','pointercancel']) addEventListener(t,e=>{ if(fingers.delete(e.pointerId)) pressFingers(); });
+addEventListener('blur',dropFingers); deckEl.addEventListener('contextmenu',e=>e.preventDefault());
 const isTouch=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
+document.body.classList.toggle('touch',isTouch);
 function toggleMute(){ SFX.muted=!SFX.muted; if(SFX.master) SFX.master.gain.value=SFX.muted?0:0.5; $('#mute').textContent=SFX.muted?'🔇':'🔊'; }
 $('#mute').onclick=()=>{ SFX.init(); toggleMute(); };
 
@@ -1105,7 +1151,7 @@ function syncVisuals(dt){ T+=dt; const p=G.player; if(!p) return;
  pm.glow.visible=p.power===2||(p.rushT>0&&!p.dead);
  if(pm.glow.visible) pm.glow.material.opacity=p.rushT>0?.95:.45+Math.sin(T*10)*.25;
 }
-function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=innerWidth/innerHeight; const dist=clamp(16*Math.max(1,1.35/aspect),16,30);
+function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=VIEW.w/VIEW.h; const dist=aspect<1?clamp(5.5/(Math.tan(20*Math.PI/180)*aspect),19,28):clamp(16*Math.max(1,1.35/aspect),16,30); // upright: closer, about 11 tiles wide
  const halfH=Math.tan(20*Math.PI/180)*dist, halfW=halfH*aspect;
  let tx,ty;
  if(auto){ tx=c.x+dt*3; if(tx>G.W-halfW) tx=halfW; c.x=tx; ty=6; }
@@ -1113,14 +1159,15 @@ function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=innerWidth/
  const AR=G.area; let minX=(AR?AR[0]:0)+halfW-.5, maxX=(AR?AR[1]+1:G.W)-halfW+.5; if(G.bossOn&&G.def.arenaGate) minX=Math.max(minX,G.def.arenaGate+halfW-.5);
  c.x=maxX>minX?clamp(c.x,minX,maxX):(AR?(AR[0]+AR[1]+1)/2:G.W/2); c.y=Math.max(c.y,G.theme.camMinY); if(G.H) c.y=Math.min(c.y,G.H-halfH+1);
  G.shake=Math.max(0,G.shake-dt); const sh=G.shake*G.shake*3, sx=(Math.random()-.5)*sh, sy=(Math.random()-.5)*sh;
- camera.position.set(c.x+sx,c.y+3.6+sy,dist); camera.lookAt(c.x+sx*.5,c.y+.4,0); placeBackdrop(dist,c.y+3.6,c.y+.4,c.x);
+ const lift=aspect<1?Math.max(0,halfH-6):0; // a tall view looks higher, so it is not half dirt
+ camera.position.set(c.x+sx,c.y+3.6+lift+sy,dist); camera.lookAt(c.x+sx*.5,c.y+.4+lift,0); placeBackdrop(dist,c.y+3.6+lift,c.y+.4+lift,c.x);
  sun.position.set(c.x-12,c.y+30,22); sun.target.position.set(c.x,c.y,0); }
 
 // ================= HUD & flow =================
 let hudT=0;
 function updHud(force){ hudT-=1; if(!force&&hudT>0) return; hudT=6;
  $('#hLives').textContent=G.easy?'∞':G.lives; $('#hGems').textContent=G.gems; $('#hMedals').textContent=(G.levelMedals||0)+'/'+(G.levelMedalTotal||3);
- $('#hScore').textContent=String(Math.floor(G.score)).padStart(7,'0'); $('#hTime').textContent=G.easy?'∞':Math.ceil(G.time); $('#hLevel').textContent=LEVELS[G.lvl].name;
+ $('#hScore').textContent=String(Math.floor(G.score)).padStart(7,'0'); $('#hTime').textContent=G.easy?'∞':Math.ceil(G.time); $('#hLevel').textContent=LEVELS[G.lvl].name; $('#tbFire').classList.toggle('off',!(G.player&&G.player.power===2));
  $('#pTime').classList.toggle('hurry',G.time<60&&G.state==='play'); }
 function showCard(t,s,dur,then){ $('#cardTitle').textContent=t; $('#cardSub').textContent=s||''; $('#card').classList.remove('hidden'); G.state='card'; G.stateT=0; G.cardDur=dur; G.cardThen=then; }
 // world map: nodes are levels, the bonus island opens through the valley's secret exit
@@ -1178,7 +1225,7 @@ function buildSelect(){ const box=$('#cards'); box.innerHTML='';
   d.onclick=()=>{ SFX.init(); chooseHero(i); }; d.onpointerenter=()=>{ if(!SEL.chosen&&SEL.i!==i){ SEL.i=i; markSelect(); } }; box.appendChild(d); }); }
 function markSelect(){ [...$('#cards').children].forEach((c,i)=>c.classList.toggle('sel',i===SEL.i)); }
 function showSelect(){ SEL.prev=G.hero; G.state='select'; Music.stop(); Music.start('grass'); for(const id of ['#title','#map','#msg','#hud','#touch','#card']) $(id).classList.add('hidden'); $('#select').classList.remove('hidden'); SEL.i=HERO_IDS.indexOf(G.hero); buildSelect(); unchoose(); I.hit={}; }
-function unchoose(){ SEL.chosen=false; $('#select').classList.remove('chosen'); $('#selGo').classList.add('hidden'); $('#selBack').classList.add('hidden'); $('#selSay').textContent='← → 選擇，空白鍵 / Enter 決定（也可以直接點卡片）'; $('#selSay').style.color='#fff'; markSelect(); }
+function unchoose(){ SEL.chosen=false; $('#select').classList.remove('chosen'); $('#selGo').classList.add('hidden'); $('#selBack').classList.add('hidden'); $('#selSay').textContent=isTouch?'點一張卡片，選擇你的旅人':'← → 選擇，空白鍵 / Enter 決定（也可以直接點卡片）'; $('#selSay').style.color='#fff'; markSelect(); }
 const CHEERS={hoshi:'耶！我跟我的星星準備好了！',luya:'太棒了！森林有救了！',ahui:'好耶！信差阿彗，全速出發！'};
 function chooseHero(i){ if(SEL.chosen&&SEL.i===i) return; SEL.i=i; SEL.chosen=true; SEL.ct=0; G.hero=HERO_IDS[i]; markSelect(); $('#select').classList.add('chosen'); $('#selGo').classList.remove('hidden'); $('#selBack').classList.remove('hidden');
  $('#selSay').textContent=HERO().name+'：「'+CHEERS[G.hero]+'」'; $('#selSay').style.color=HERO().color; $('#tbSkill').textContent=HERO().icon; SFX.play('oneup'); }
@@ -1352,6 +1399,7 @@ $('#stSkip').onclick=e=>{ e.stopPropagation(); e.currentTarget.blur(); skipStory
 // ================= main loop =================
 let last=performance.now(), acc=0; const STEP=1/120;
 function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last)/1000); last=now;
+ fitView();
  if(G.state==='select'){ updSelect(); I.hit={}; if(G.state==='select'){ renderSelect(dt); return; } }
  updMap();
  updStory(dt);
