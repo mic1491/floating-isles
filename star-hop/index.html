@@ -105,26 +105,41 @@ canvas{display:block}
 #msg .msgText{font-size:20px;font-weight:700;margin:20px 0 0}
 #pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .pop{position:absolute;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 0 #000,0 0 6px #000;white-space:nowrap}
-#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(262*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(202*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touch .tb{position:absolute;box-sizing:border-box;margin-bottom:var(--sb);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:calc(28*var(--u));text-shadow:0 2px 0 #000;pointer-events:none}
 #touch .tb.on,#touch .pad span.on{background:rgba(255,214,70,.6)}#touch .tb.off{display:none}
-#tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(66*var(--u));width:calc(160*var(--u));height:calc(92*var(--u));border-radius:999px!important;overflow:hidden}
-#tbPad span{flex:1;height:100%;display:flex;align-items:center;justify-content:center;font-size:calc(36*var(--u))}#tbPad span+span{border-left:2px solid rgba(255,255,255,.35)}
-#tbDown{left:calc(60*var(--u) + env(safe-area-inset-left,0px));bottom:calc(5*var(--u));width:calc(56*var(--u));height:calc(56*var(--u))}
+/* every button is the same size; each side is two above and one below, at matching heights. When the fire key appears
+   it sits to the right of the skill key, and the skill key moves left to make room */
+#tbJump,#tbDash,#tbSkill,#tbFire,#tbDown{width:calc(82*var(--u));height:calc(82*var(--u))}
+#touch #tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(102*var(--u));width:calc(174*var(--u));height:calc(82*var(--u));gap:calc(10*var(--u));background:none;border:0;box-shadow:none;border-radius:0}
+#tbPad span{flex:1;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+#tbDown{left:calc(54*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u))}
 #tbJump,#tbDash,#tbSkill,#tbFire{margin-right:env(safe-area-inset-right,0px);flex-direction:column;line-height:1.05}
-#tbJump{right:calc(8*var(--u));bottom:calc(60*var(--u));width:calc(104*var(--u));height:calc(104*var(--u));font-size:calc(38*var(--u))!important;background:rgba(40,150,90,.5)!important}
-#tbDash{right:calc(124*var(--u));bottom:calc(72*var(--u));width:calc(80*var(--u));height:calc(80*var(--u))}
-#tbSkill{right:calc(22*var(--u));bottom:calc(176*var(--u));width:calc(76*var(--u));height:calc(76*var(--u));background:rgba(190,120,20,.5)!important}
+#tbJump{right:calc(8*var(--u));bottom:calc(102*var(--u));background:rgba(40,150,90,.5)!important}
+#tbDash{right:calc(100*var(--u));bottom:calc(102*var(--u))}
+#tbSkill{right:calc(54*var(--u));bottom:calc(14*var(--u));background:rgba(190,120,20,.5)!important}
+#touch.hasfire #tbSkill{right:calc(100*var(--u))}
 #tbSkill::after{content:'技能';font-size:calc(12*var(--u))}
-#tbFire{right:calc(132*var(--u));bottom:calc(168*var(--u));width:calc(64*var(--u));height:calc(64*var(--u));font-size:calc(22*var(--u))!important}
+#tbFire{right:calc(8*var(--u));bottom:calc(14*var(--u));background:rgba(200,60,30,.5)!important}
+#tbFire.on{background:rgba(255,214,70,.75)!important}
 #tbJump.on,#tbSkill.on{background:rgba(255,214,70,.75)!important}
 /* held upright: the picture fills the whole screen and the buttons float over the bottom of it */
-@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(262*var(--u) + var(--sb));background:linear-gradient(transparent,rgba(12,8,36,.22))}
+@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(202*var(--u) + var(--sb));background:linear-gradient(transparent,rgba(12,8,36,.22))}
  #touch .tb{background:rgba(14,10,40,.34);border-color:rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}}
 body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
 body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
 body.touch #bossbar{top:62px;bottom:auto}
 @media (max-height:520px){.homeBtn{top:3px;padding:3px 10px;font-size:11px}body.touch #select .cards{margin-top:10px}}
+#padSet{background:rgba(8,5,26,.9);z-index:13}.psBox{width:min(560px,94vw);max-height:96vh;overflow:auto}.psBox h2{margin:0;color:#ffd23f;font-size:clamp(20px,5vw,30px)}
+#psStep{margin-top:6px;opacity:.7;font-weight:800}#psAsk{font-size:clamp(22px,5.5vw,34px);font-weight:900;margin:10px 0;min-height:1.5em}#psAsk b{color:#7ff3e6;font-size:1.35em}#psNote{min-height:1.4em;color:#ff9ab0;font-weight:800}
+#psDone{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}#psDone span{font-size:13px;font-weight:900;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.14)}#psDone span.on{background:#2fae4a}#psDone span.off{opacity:.4;text-decoration:line-through}#psDone span.now{background:#ffb020;color:#401800}
+.psBtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.padBtn{font:inherit;font-weight:900;font-size:13px;color:#fff;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;cursor:pointer;margin-top:8px;align-self:center}
+@media (max-height:520px){.padBtn{font-size:12px;margin-top:3px;padding:2px 10px}#psAsk{margin:4px 0}.psBox .btn{margin-top:6px}}
+#padHint{position:fixed;left:50%;bottom:3px;transform:translateX(-50%);z-index:13;pointer-events:none;white-space:nowrap;font-size:13px;font-weight:900;color:#fff;background:rgba(0,0,0,.6);border-radius:999px;padding:3px 14px}
+#padHint.story{top:16px;bottom:auto}#padHint:empty{display:none}
+#padToast{position:fixed;left:50%;top:104px;transform:translateX(-50%);z-index:14;pointer-events:none;font-weight:900;color:#fff;background:rgba(30,140,80,.92);border-radius:999px;padding:7px 18px;opacity:0;transition:opacity .3s;white-space:nowrap}#padToast.on{opacity:1}
+body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){padding-bottom:36px}
 .touchTip{display:none;margin-top:10px;font-size:14px;font-weight:800;color:#7ff3e6}body.touch .touchTip{display:block}
 @media (max-width:520px){#hud{gap:4px;padding:calc(6px + env(safe-area-inset-top,0px)) 4px 6px}.pill{font-size:13px;padding:2px 7px;border-width:1px;gap:3px}.pill .i{font-size:12px}}
 @media (orientation:portrait) and (max-width:700px){
@@ -170,14 +185,15 @@ body.touch #bossbar{top:62px;bottom:auto}
     <b>↓ / S（站在樹洞前）</b><span>進入秘密樹洞</span>
     <b>☀️🌙 開關方塊</b><span>頂一下切換太陽／月亮方塊；蒲公英＝空中按住跳躍滑翔</span>
     <b>P / Esc</b><span>暫停　<b>M</b> 靜音</span>
+    <b>🎮 手把</b><span>搖桿移動、A 跳、X 衝刺、Y 技能、B 火球、Start 暫停</span>
   </div>
-  <div class="touchTip">手機玩：下方按鈕操作，直拿、橫拿都可以</div><button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
+  <div class="touchTip">手機玩：下方按鈕操作，直拿、橫拿都可以</div><button class="modeBtn" id="modeTitle">難度：一般</button><div id="modeHint"></div><button class="padBtn" id="padTitle">🎮 手把按鍵設定</button><div class="titleBtns"><button class="btn hidden" id="contBtn">繼續冒險</button><button class="btn" id="startBtn">故事模式　開始冒險！</button></div>
 </div>
 
 <div id="select" class="screen hidden"><button class="homeBtn" id="selHome">🏠 回主畫面</button><div class="selTitle">選擇你的星星旅人</div><div class="cards" id="cards"></div>
  <div class="selBar"><div class="selSay" id="selSay">← → 選擇，空白鍵 / Enter 決定（也可以直接點卡片）</div><button class="btn alt hidden" id="selBack">換一位</button><button class="btn hidden" id="selGo">出發冒險！</button></div></div>
 <div id="map" class="screen hidden"><div class="mapTitle">🗺️ 星星群島</div><div id="mapBoard"><svg id="mapPaths" viewBox="0 0 100 60" preserveAspectRatio="none"></svg></div>
- <div class="mapInfo" id="mapInfo"></div><div class="mapEnd" id="mapEnd"></div><div class="mapHint">← → 選擇關卡　空白鍵 / Enter 出發（也可以直接點關卡）</div><div class="mapBtns"><button class="modeBtn" id="modeMap">難度：一般</button><button class="btn alt" id="mapHero">換角色</button><button class="btn alt" id="mapStory">看開場故事</button><button class="btn alt" id="mapHome">🏠 回主畫面</button></div></div>
+ <div class="mapInfo" id="mapInfo"></div><div class="mapEnd" id="mapEnd"></div><div class="mapHint">← → 選擇關卡　空白鍵 / Enter 出發（也可以直接點關卡）</div><div class="mapBtns"><button class="modeBtn" id="modeMap">難度：一般</button><button class="btn alt" id="mapHero">換角色</button><button class="btn alt" id="mapStory">看開場故事</button><button class="btn alt" id="mapHome">🏠 回主畫面</button><button class="btn alt" id="padMap">🎮 手把設定</button></div></div>
 <div id="card" class="screen hidden"><div class="big" id="cardTitle"></div><div class="small" id="cardSub"></div></div>
 <div id="story" class="hidden"><img id="stImg" alt=""><img id="stFig" class="hidden" alt=""><div class="stShade"></div>
  <div id="stChoice"></div><div class="stBox"><img id="stFace" class="hidden" alt=""><div class="stMain"><b id="stName"></b><p id="stText"></p></div><span id="stNext">▼</span></div>
@@ -192,6 +208,9 @@ body.touch #bossbar{top:62px;bottom:auto}
   <div class="tb" id="tbSkill" data-k="star">★</div>
   <div class="tb off" id="tbFire" data-k="fire">火</div>
 </div>
+<div id="padSet" class="screen hidden"><div class="psBox"><h2>🎮 手把／搖桿按鍵設定</h2><div id="psStep"></div><div id="psAsk"></div><div id="psNote"></div><div id="psDone"></div>
+ <div class="psBtns"><button class="btn alt hidden" id="psSkip">略過這一鍵</button><button class="btn alt" id="psReset">回復預設</button><button class="btn alt" id="psCancel">取消</button></div></div></div>
+<div id="padHint"></div><div id="padToast"></div>
 <button id="mute" title="靜音 (M)">🔊</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -370,7 +389,7 @@ const KEYMAP={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',Arrow
 function setKey(k,v){ if(v&&!I.down[k]) I.hit[k]=true; I.down[k]=v; }
 addEventListener('keydown',e=>{ const k=KEYMAP[e.code]; if(k){ e.preventDefault(); if(!e.repeat) setKey(k,true); }
  if(e.code==='Enter'){ if(G.state==='title'){ if(!e.repeat){ e.preventDefault(); readSave()?continueGame():startGame(); I.hit={}; } } else if(G.state==='msg') $('#msgBtn').click(); }
- if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
+ if(e.code==='Escape'&&G.state==='padset') closePadSet(); else if(e.code==='Escape'&&G.state==='story') skipStory(); else if(e.code==='KeyP'||e.code==='Escape') togglePause(); if(e.code==='KeyM') toggleMute(); });
 addEventListener('keyup',e=>{ const k=KEYMAP[e.code]; if(k) setKey(k,false); });
 addEventListener('blur',()=>{ for(const k in I.down) I.down[k]=false; });
 // touch deck: each finger presses whatever is under it now, with generous hit areas; sliding switches buttons
@@ -390,6 +409,73 @@ for(const t of ['pointerup','pointercancel']) addEventListener(t,e=>{ if(fingers
 addEventListener('blur',dropFingers); deckEl.addEventListener('contextmenu',e=>e.preventDefault());
 const isTouch=('ontouchstart' in window)||matchMedia('(pointer:coarse)').matches;
 document.body.classList.toggle('touch',isTouch);
+// ================= gamepad =================
+// Standard layout: stick / d-pad move, A jump (and confirm), X dash, Y skill, B fire, Start pause, Back title screen.
+// A button only counts from the moment it is freshly pressed, so one press never acts on two screens.
+const PAD={prev:{},held:new Set(),seen:false};
+const PAD_HINT={title:'Ⓐ 開始　Ⓧ 難度　Ⓨ 重新開始',select:'← → 選擇　Ⓐ 決定　Ⓑ 換一位　⧉ 主畫面',map:'← → 選關　Ⓐ 出發　Ⓨ 換角色　Ⓧ 難度　⧉ 主畫面',story:'Ⓐ 繼續　☰ 跳過　⧉ 主畫面',msg:'Ⓐ 繼續　⧉ 主畫面',pause:'Ⓐ 或 ☰ 繼續　⧉ 主畫面'};
+const PADMAP_KEY='starhop.pad.v1';
+function padMaps(){ try{ const m=JSON.parse(localStorage.getItem(PADMAP_KEY)); return m&&typeof m==='object'?m:{}; }catch(e){ return {}; } }
+let PADMAPS=padMaps();
+function padList(){ return navigator.getGamepads?[...navigator.getGamepads()].filter(p=>p&&p.connected):[]; }
+// a saved binding is a button {b:index} or a stick / hat position {a:axis, v:value}
+function padActive(g,m){ if(!m) return false; if(m.b!==undefined) return !!(g.buttons[m.b]&&g.buttons[m.b].pressed); const x=g.axes[m.a]; if(x===undefined) return false; return Math.abs(m.v)>=.9?x*Math.sign(m.v)>.5:Math.abs(x-m.v)<.12; }
+const PAD_KEYS=['left','right','up','down','jump','dash','star','fire','start','back'];
+function padRead(){ const list=padList(); const g=list.find(p=>PADMAPS[p.id])||list.find(p=>p.mapping==='standard')||list[0]; if(!g) return null;
+ const own=PADMAPS[g.id]; PAD.id=g.id; PAD.custom=!!own; PAD.unknown=!own&&g.mapping!=='standard';
+ if(own){ const r={}; for(const k of PAD_KEYS) r[k]=padActive(g,own[k]); return r; }
+ const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed), x=g.axes[0]||0, y=g.axes[1]||0;
+ return {left:b(14)||x<-.45,right:b(15)||x>.45,up:b(12)||y<-.6,down:b(13)||y>.6,jump:b(0),fire:b(1),dash:b(2)||b(5),star:b(3)||b(4),back:b(8),start:b(9)}; }
+// ---- button setup: ask for each action in turn and remember what this controller sends ----
+const STEPS=[['up','上'],['down','下'],['left','左'],['right','右'],['jump','跳'],['dash','衝'],['star','技能'],['fire','火',true],['start','暫停／開始'],['back','返回主畫面',true]];
+const SET={i:0,map:null,id:null,base:{},wait:true,t:0,from:'title'};
+function openPadSet(){ if(G.state!=='title'&&G.state!=='map') return; SET.from=G.state; G.state='padset'; padRelease(); SET.i=0; SET.map={}; SET.id=null; SET.base={}; SET.wait=true; SET.t=performance.now(); $('#padSet').classList.remove('hidden'); drawPadSet(''); }
+function closePadSet(msg){ if(G.state!=='padset') return; $('#padSet').classList.add('hidden'); G.state=SET.from; PAD.hold=true; I.hit={}; if(msg) popPad(msg); padHint(); }
+function drawPadSet(note){ const st=STEPS[SET.i]; if(!st) return; const none=!padList().length;
+ $('#psAsk').innerHTML=none?'請接上搖桿，再按任一個鍵':(st[0]==='up'||st[0]==='down'||st[0]==='left'||st[0]==='right'?'把搖桿推向 <b>'+st[1]+'</b>':'按下要當作 <b>'+st[1]+'</b> 的鍵');
+ $('#psStep').textContent=(SET.i+1)+' / '+STEPS.length; $('#psNote').textContent=note; $('#psSkip').classList.toggle('hidden',!st[2]);
+ $('#psDone').innerHTML=STEPS.map(([k,n],j)=>`<span class="${j<SET.i?(SET.map[k]?'on':'off'):j===SET.i?'now':''}">${n}</span>`).join(''); }
+function padNext(note){ SET.i++; SET.wait=true; SET.t=performance.now();
+ if(SET.i>=STEPS.length){ PADMAPS={...padMaps(),[SET.id]:SET.map}; try{ localStorage.setItem(PADMAP_KEY,JSON.stringify(PADMAPS)); }catch(e){} closePadSet('🎮 按鍵設定完成'); return; } drawPadSet(note||''); }
+// everything this controller is sending now, compared with how it rested
+function padInputs(g){ const base=SET.base[g.id]||(SET.base[g.id]=[...g.axes]), out=[]; g.buttons.forEach((b,i)=>{ if(b.pressed) out.push({b:i}); });
+ g.axes.forEach((x,a)=>{ if(Math.abs(x-base[a])>.5&&Math.abs(x)<=1.05) out.push({a,v:Math.round(x*100)/100}); }); return out; }
+function pollPadSet(){ const list=padList().filter(g=>!SET.id||g.id===SET.id); const now=performance.now(), st=STEPS[SET.i];
+ if(!list.length){ drawPadSet(''); return; }
+ if($('#psAsk').textContent.startsWith('請接上')) drawPadSet('');
+ let hit=null; for(const g of list){ const inp=padInputs(g); if(inp.length){ hit={g,m:inp[0]}; break; } }
+ if(SET.wait){ if(!hit) SET.wait=false; return; } // let go of the previous one first
+ if(st[2]){ const left=Math.ceil(8-(now-SET.t)/1000); if(left<=0){ padNext('已略過「'+st[1]+'」'); return; } $('#psSkip').textContent='略過這一鍵（'+left+'）'; }
+ if(!hit) return; const same=Object.values(SET.map).some(m=>m.b!==undefined?m.b===hit.m.b:m.a===hit.m.a&&Math.abs(m.v-hit.m.v)<.12);
+ if(same){ SET.wait=true; drawPadSet('這個已經用過了，請換一個'); return; }
+ SET.id=hit.g.id; SET.map[st[0]]=hit.m; SFX.play('select'); padNext(''); }
+function padResetDefault(){ const all=padMaps(); for(const g of padList()) delete all[g.id]; PADMAPS=all; try{ localStorage.setItem(PADMAP_KEY,JSON.stringify(all)); }catch(e){} closePadSet('🎮 已回復預設按鍵'); }
+$('#psSkip').onclick=e=>{ e.currentTarget.blur(); if(STEPS[SET.i][2]) padNext(''); }; $('#psCancel').onclick=e=>{ e.currentTarget.blur(); closePadSet(); }; $('#psReset').onclick=e=>{ e.currentTarget.blur(); padResetDefault(); };
+for(const id of ['#padTitle','#padMap']) $(id).onclick=e=>{ e.currentTarget.blur(); SFX.init(); openPadSet(); };
+function padRelease(){ for(const k of PAD.held) setKey(k,false); PAD.held.clear(); }
+function padHint(){ const el=document.getElementById('padHint'); if(!el) return; let t=PAD.seen?PAD_HINT[G.state]||'':''; if(PAD.custom) t=t.replace(/[ⒶⒷⓍⓎ☰⧉]/g,c=>({'Ⓐ':'[跳]','Ⓑ':'[火]','Ⓧ':'[衝]','Ⓨ':'[技能]','☰':'[開始]','⧉':'[返回]'})[c]); if(el.textContent!==t) el.textContent=t; el.className=G.state; }
+function pollPad(){ if(G.state==='padset'){ pollPadSet(); padHint(); return; } const r=padRead(); if(!r){ if(PAD.seen){ PAD.seen=false; padRelease(); PAD.prev={}; document.body.classList.remove('padon'); if(G.state==='play') togglePause(); padHint(); } return; }
+ if(PAD.hold){ PAD.prev=r; if(!Object.values(r).some(Boolean)) PAD.hold=false; return; } // after the setup screen: wait until all is let go
+ // a controller the browser does not know opens the setup by itself the first time it is touched on the title screen
+ if(PAD.unknown&&!PAD.asked&&G.state==='title'){ const g=padList().find(p=>p.id===PAD.id); if(g&&g.buttons.some(b=>b.pressed)){ PAD.asked=true; PAD.seen=true; openPadSet(); return; } }
+ const prev=PAD.prev, edge=k=>r[k]&&!prev[k]; PAD.prev=r;
+ if(Object.keys(r).some(edge)){ PAD.seen=true; document.body.classList.add('padon'); SFX.init(); }
+ const st=G.state;
+ for(const k of [...PAD.held]) if(!r[k]){ setKey(k,false); PAD.held.delete(k); }
+ if(st==='title'){ if(edge('jump')||edge('start')){ readSave()?continueGame():startGame(); I.hit={}; } else if(edge('star')) titleStart(); else if(edge('dash')) $('#modeTitle').click(); }
+ else if(st==='pause'||st==='msg'){ if((st==='pause'&&edge('start'))) togglePause(); else if(edge('jump')) $('#msgBtn').click(); else if(edge('back')) goHome(); }
+ else if(st==='play'&&(edge('start')||edge('back'))){ padRelease(); togglePause(); }
+ else if(st==='map'&&(edge('star')||edge('dash')||edge('back'))){ $(edge('back')?'#mapHome':edge('star')?'#mapHero':'#modeMap').click(); }
+ else if(st==='select'&&(edge('fire')||edge('back'))){ if(edge('back')) goHome(); else if(SEL.chosen) unchoose(); }
+ else if(st==='story'&&(edge('start')||edge('back'))){ if(edge('back')) goHome(); else skipStory(); }
+ else { for(const k of ['left','right','down','jump','dash','star','fire']){
+    const as=st==='select'&&k==='down'?'right':k; // upright cards are stacked: down also moves along
+    if(edge(k)){ setKey(as,true); PAD.held.add(as); } else if(r[k]&&PAD.held.has(k)&&st==='play') I.down[k]=true; }
+  if(st==='select'){ if(edge('up')){ setKey('left',true); setKey('left',false); } if(!r.down&&PAD.held.has('right')&&!r.right){ setKey('right',false); PAD.held.delete('right'); } } }
+ padHint(); }
+addEventListener('gamepadconnected',()=>{ PAD.seen=true; popPad('🎮 手把已連接'); });
+function popPad(t){ const el=document.getElementById('padToast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(popPad.t); popPad.t=setTimeout(()=>el.classList.remove('on'),2200); }
+addEventListener('touchstart',()=>document.body.classList.remove('padon'),{passive:true});
 function toggleMute(){ SFX.muted=!SFX.muted; if(SFX.master) SFX.master.gain.value=SFX.muted?0:0.5; $('#mute').textContent=SFX.muted?'🔇':'🔊'; }
 $('#mute').onclick=()=>{ SFX.init(); toggleMute(); };
 
@@ -1170,7 +1256,7 @@ function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=VIEW.w/VIEW
 let hudT=0;
 function updHud(force){ hudT-=1; if(!force&&hudT>0) return; hudT=6;
  $('#hLives').textContent=G.easy?'∞':G.lives; $('#hGems').textContent=G.gems; $('#hMedals').textContent=(G.levelMedals||0)+'/'+(G.levelMedalTotal||3);
- $('#hScore').textContent=String(Math.floor(G.score)).padStart(7,'0'); $('#hTime').textContent=G.easy?'∞':Math.ceil(G.time); $('#hLevel').textContent=LEVELS[G.lvl].name; $('#tbFire').classList.toggle('off',!(G.player&&G.player.power===2));
+ $('#hScore').textContent=String(Math.floor(G.score)).padStart(7,'0'); $('#hTime').textContent=G.easy?'∞':Math.ceil(G.time); $('#hLevel').textContent=LEVELS[G.lvl].name; $('#tbFire').classList.toggle('off',!(G.player&&G.player.power===2)); $('#touch').classList.toggle('hasfire',!!(G.player&&G.player.power===2));
  $('#pTime').classList.toggle('hurry',G.time<60&&G.state==='play'); }
 function showCard(t,s,dur,then){ $('#cardTitle').textContent=t; $('#cardSub').textContent=s||''; $('#card').classList.remove('hidden'); G.state='card'; G.stateT=0; G.cardDur=dur; G.cardThen=then; }
 // world map: nodes are levels, the bonus island opens through the valley's secret exit
@@ -1290,7 +1376,7 @@ function goHome(){ if(G.state==='select') G.hero=SEL.prev||G.hero;
  if(G.state==='story'&&STORY.key) G.seen.delete(STORY.key); // a talk left half-way is told again next time
  STORY.key=null; STORY.done=null; saveGame(); PLAYING=false;
  Music.stop(); G.state='title'; G.cardThen=null; G.check=null; G.timeScale=1; G.hitstop=0; G.clearDone=0; SEL.chosen=false;
- for(const id of ['#story','#hud','#touch','#map','#card','#msg','#select','#bossbar']) $(id).classList.add('hidden');
+ for(const id of ['#story','#hud','#touch','#map','#card','#msg','#select','#bossbar','#padSet']) $(id).classList.add('hidden');
  G.resultAt=0; $('#msg').classList.remove('result'); for(const k in I.down) I.down[k]=false; I.hit={}; loadLevel(0); $('#hud').classList.add('hidden'); $('#title').classList.remove('hidden'); setupTitle(); }
 for(const id of ['#msgHome','#mapHome','#selHome']) $(id).onclick=e=>{ e.currentTarget.blur(); goHome(); };
 $('#pauseBtn').onclick=e=>{ e.currentTarget.blur(); togglePause(); };
@@ -1403,6 +1489,7 @@ $('#stSkip').onclick=e=>{ e.stopPropagation(); e.currentTarget.blur(); skipStory
 let last=performance.now(), acc=0; const STEP=1/120;
 function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last)/1000); last=now;
  fitView();
+ pollPad();
  if(G.state==='select'){ updSelect(); I.hit={}; if(G.state==='select'){ renderSelect(dt); return; } }
  updMap();
  updStory(dt);
