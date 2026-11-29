@@ -105,26 +105,26 @@ canvas{display:block}
 #msg .msgText{font-size:20px;font-weight:700;margin:20px 0 0}
 #pops{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .pop{position:absolute;left:0;top:0;font-weight:900;font-size:20px;text-shadow:0 2px 0 #000,0 0 6px #000;white-space:nowrap}
-#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(202*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch{--u:min(1px,calc(100vh/390));--sb:env(safe-area-inset-bottom,0px);position:fixed;left:0;right:0;bottom:0;height:calc(256*var(--u) + var(--sb));z-index:6;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #touch .tb{position:absolute;box-sizing:border-box;margin-bottom:var(--sb);display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.6);color:#fff;font-weight:900;font-size:calc(28*var(--u));text-shadow:0 2px 0 #000;pointer-events:none}
 #touch .tb.on,#touch .pad span.on{background:rgba(255,214,70,.6)}#touch .tb.off{display:none}
 /* every button is the same size; each side is two above and one below, at matching heights. When the fire key appears
    it sits to the right of the skill key, and the skill key moves left to make room */
-#tbJump,#tbDash,#tbSkill,#tbFire,#tbDown{width:calc(82*var(--u));height:calc(82*var(--u))}
-#touch #tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(102*var(--u));width:calc(174*var(--u));height:calc(82*var(--u));gap:calc(10*var(--u));background:none;border:0;box-shadow:none;border-radius:0}
+#tbJump,#tbDash,#tbSkill,#tbFire,#tbDown,#tbUp{width:calc(76*var(--u));height:calc(76*var(--u))}
+#touch #tbPad{left:calc(8*var(--u) + env(safe-area-inset-left,0px));bottom:calc(96*var(--u));width:calc(162*var(--u));height:calc(76*var(--u));gap:calc(10*var(--u));background:none;border:0;box-shadow:none;border-radius:0}
 #tbPad span{flex:1;height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(14,10,40,.34);border:3px solid rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}
-#tbDown{left:calc(54*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u))}
+#tbDown,#tbUp{left:calc(51*var(--u) + env(safe-area-inset-left,0px));bottom:calc(14*var(--u))}#tbUp{bottom:calc(178*var(--u))}
 #tbJump,#tbDash,#tbSkill,#tbFire{margin-right:env(safe-area-inset-right,0px);flex-direction:column;line-height:1.05}
-#tbJump{right:calc(8*var(--u));bottom:calc(102*var(--u));background:rgba(40,150,90,.5)!important}
-#tbDash{right:calc(100*var(--u));bottom:calc(102*var(--u))}
-#tbSkill{right:calc(54*var(--u));bottom:calc(14*var(--u));background:rgba(190,120,20,.5)!important}
-#touch.hasfire #tbSkill{right:calc(100*var(--u))}
+#tbJump{right:calc(8*var(--u));bottom:calc(96*var(--u));background:rgba(40,150,90,.5)!important}
+#tbDash{right:calc(94*var(--u));bottom:calc(96*var(--u))}
+#tbSkill{right:calc(51*var(--u));bottom:calc(14*var(--u));background:rgba(190,120,20,.5)!important}
+#touch.hasfire #tbSkill{right:calc(94*var(--u))}
 #tbSkill::after{content:'技能';font-size:calc(12*var(--u))}
 #tbFire{right:calc(8*var(--u));bottom:calc(14*var(--u));background:rgba(200,60,30,.5)!important}
 #tbFire.on{background:rgba(255,214,70,.75)!important}
 #tbJump.on,#tbSkill.on{background:rgba(255,214,70,.75)!important}
 /* held upright: the picture fills the whole screen and the buttons float over the bottom of it */
-@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(202*var(--u) + var(--sb));background:none}
+@media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(256*var(--u) + var(--sb));background:none}
  #touch .tb{background:rgba(14,10,40,.34);border-color:rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}}
 body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
 body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
@@ -137,10 +137,10 @@ body.touch #bossbar{top:62px;bottom:auto}
 .padBtn{font:inherit;font-weight:900;font-size:13px;color:#fff;background:rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 14px;cursor:pointer;margin-top:8px;align-self:center}
 @media (max-height:520px){.padBtn{font-size:12px;margin-top:3px;padding:2px 10px}#psAsk{margin:4px 0}.psBox .btn{margin-top:6px}}
 /* see-through until pressed: dark enough to find on bright skies */
-#touch #tbDown,#touch #tbDash,#touch #tbPad span{background:rgba(14,10,40,.32)!important}
+#touch #tbUp,#touch #tbDown,#touch #tbDash,#touch #tbPad span{background:rgba(14,10,40,.32)!important}
 #touch #tbJump{background:rgba(30,140,80,.46)!important}#touch #tbSkill{background:rgba(190,115,10,.46)!important}#touch #tbFire{background:rgba(190,50,20,.46)!important}
-#touch #tbDown,#touch #tbDash,#touch #tbJump,#touch #tbSkill,#touch #tbFire,#touch #tbPad span{border:3px solid rgba(255,255,255,.68);box-shadow:0 2px 8px rgba(0,0,0,.28);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
-#touch #tbDown.on,#touch #tbDash.on,#touch #tbJump.on,#touch #tbSkill.on,#touch #tbFire.on,#touch #tbPad span.on{background:rgba(255,214,70,.78)!important;border-color:#fff;color:#fff}
+#touch #tbUp,#touch #tbDown,#touch #tbDash,#touch #tbJump,#touch #tbSkill,#touch #tbFire,#touch #tbPad span{border:3px solid rgba(255,255,255,.68);box-shadow:0 2px 8px rgba(0,0,0,.28);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+#touch #tbUp.on,#touch #tbDown.on,#touch #tbDash.on,#touch #tbJump.on,#touch #tbSkill.on,#touch #tbFire.on,#touch #tbPad span.on{background:rgba(255,214,70,.78)!important;border-color:#fff;color:#fff}
 .mapBtns.extra .btn{animation:none;font-size:17px;padding:8px 18px;margin-top:10px}.mapBtns.extra{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 #shop,#book{justify-content:flex-start;padding:10px 12px 34px;overflow:auto;gap:10px}#book{background:radial-gradient(ellipse at 50% 20%,#2c2170,#100a2a 70%)}
 .exHead{display:flex;align-items:center;justify-content:space-between;gap:10px;width:min(900px,100%);flex:0 0 auto}.exHead b{font-size:clamp(20px,4.5vw,34px);color:#ffd23f;text-shadow:0 3px 0 #5a1e3a}.exHead .btn{margin:0;font-size:14px;padding:7px 14px}
@@ -251,6 +251,7 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
 
 <div id="touch" class="hidden">
   <div class="tb pad" id="tbPad"><span data-k="left">◀</span><span data-k="right">▶</span></div>
+  <div class="tb" id="tbUp" data-k="up">▲</div>
   <div class="tb" id="tbDown" data-k="down">▼</div>
   <div class="tb" id="tbJump" data-k="jump">跳</div>
   <div class="tb" id="tbDash" data-k="dash">衝</div>
@@ -279,7 +280,7 @@ const SFX={ctx:null,master:null,music:null,muted:false,nb:null,
  init(){ if(this.ctx){ if(this.ctx.state==='suspended') this.ctx.resume(); return; }
   const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
   this.ctx=new C(); this.master=this.ctx.createGain(); this.master.gain.value=this.muted?0:0.5; this.master.connect(this.ctx.destination);
-  this.music=this.ctx.createGain(); this.music.gain.value=0.32; this.music.connect(this.master);
+  this.music=this.ctx.createGain(); this.music.gain.value=0.5; this.music.connect(this.master);
   const len=this.ctx.sampleRate*0.6; this.nb=this.ctx.createBuffer(1,len,this.ctx.sampleRate); const d=this.nb.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1; },
  tone(f,dur,type='square',vol=0.2,f2=null,delay=0,dest=null){ if(!this.ctx) return; const t=this.ctx.currentTime+delay;
   const o=this.ctx.createOscillator(),g=this.ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(f2) o.frequency.exponentialRampToValueAtTime(f2,t+dur);
@@ -323,26 +324,110 @@ const SFX={ctx:null,master:null,music:null,muted:false,nb:null,
  }}
 };
 const mf=m=>440*Math.pow(2,(m-69)/12);
-const SONGS={
- grass:{tempo:150,ch:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],lead:[72,0,76,79,76,0,74,72,69,0,72,76,74,0,0,0,72,0,69,72,77,76,74,0,74,0,71,74,79,0,0,0]},
- cave:{tempo:126,ch:[[57,60,64],[53,57,60],[50,53,57],[52,56,59]],lead:[69,0,0,72,71,0,69,0,65,0,69,0,72,0,0,0,62,0,65,69,67,0,65,0,64,0,68,0,71,0,0,0]},
- sky:{tempo:160,ch:[[62,65,69],[58,62,65],[60,64,67],[57,61,64]],lead:[74,0,77,0,81,0,79,77,74,0,70,0,74,0,0,0,72,0,76,0,79,0,77,76,73,0,76,0,81,0,0,0]},
- boss:{tempo:180,ch:[[52,55,59],[52,55,59],[48,52,55],[50,54,57]],lead:[64,64,0,67,0,64,71,0,64,64,0,67,0,72,71,0,60,60,0,64,0,60,67,0,62,62,0,66,0,69,67,0]},
-};
-const Music={song:null,step:0,next:0,on:false,timer:null,speed:1,
- start(name){ this.song=SONGS[name]; this.step=0; this.speed=1; if(!SFX.ctx) return; this.next=SFX.ctx.currentTime+0.08; this.on=true; if(!this.timer) this.timer=setInterval(()=>this.tick(),25); },
- stop(){ this.on=false; },
- tick(){ if(!this.on||!SFX.ctx) return; const spb=60/(this.song.tempo*this.speed)/2;
-  while(this.next<SFX.ctx.currentTime+0.12){ this.playStep(this.step,this.next-SFX.ctx.currentTime,spb); this.next+=spb; this.step++; } },
- playStep(s,d,spb){ const S=this.song, bar=Math.floor(s/8)%S.ch.length, c=S.ch[bar], i=s%8, D=SFX.music;
-  if(i%2===0) SFX.tone(mf(c[0]-12+(i===4?7:0)),spb*1.7,'triangle',0.32,null,Math.max(0,d),D);
-  const ar=[0,1,2,1,0,1,2,1]; SFX.tone(mf(c[ar[i]]+12),spb*0.8,'square',0.022,null,Math.max(0,d),D);
-  const l=S.lead[s%S.lead.length]; if(l) SFX.tone(mf(l),spb*1.6,'square',0.045,null,Math.max(0,d),D);
-  if(i===0||i===4) SFX.tone(150,0.13,'sine',0.5,40,Math.max(0,d),D);
-  if(i===2||i===6) SFX.noise(0.1,0.16,1800,Math.max(0,d),D,'bandpass');
-  if(i%2===1) SFX.noise(0.03,0.05,7000,Math.max(0,d),D,'highpass'); }
-};
+/*MUSIC*/
+// ================= music =================
+// Three tunes written for the game (source: music/music.js, auditioned in music/audition.html):
+// bright = title, map and sunny levels; dream = story, caves and clouds; hero = the boss.
+const TUNES=(()=>{
+const hz=m=>440*Math.pow(2,(m-69)/12);
+// chords as MIDI notes around the middle of the keyboard
+const C={C:[60,64,67],G:[55,59,62],Am:[57,60,64],F:[53,57,60],Em:[52,55,59],Bb:[58,62,65],Dm:[62,65,69],Gm:[55,58,62],A:[57,61,64]};
+// each bar is a list of [note, length in eighths]; 0 is a rest. Bars 1-8 are the verse, 9-16 the chorus.
+const SONGS=[
+{id:'bright',name:'1　輕快版',color:'#ffd23f',tempo:128,swing:.09,
+ text:'像出門冒險的早晨：木琴和音樂盒、彈跳的低音、拍手節奏。最容易跟著哼。',
+ chords:'C G Am F C G F C F G Em Am F G C G',
+ mel:[[[79,1],[76,1],[79,1],[84,2],[83,1],[79,2]],[[81,1],[79,1],[74,2],[79,2],[0,2]],[[76,1],[81,1],[84,1],[84,2],[83,1],[81,2]],[[79,1],[81,1],[77,2],[72,2],[0,2]],
+  [[79,1],[76,1],[79,1],[84,2],[83,1],[79,2]],[[81,1],[83,1],[86,2],[83,2],[79,2]],[[81,1],[84,1],[81,1],[77,2],[79,1],[81,2]],[[84,4],[79,2],[0,2]],
+  [[81,2],[81,1],[84,1],[86,2],[84,2]],[[83,2],[83,1],[86,1],[88,2],[86,2]],[[88,1],[86,1],[83,2],[79,2],[83,2]],[[84,3],[81,1],[76,4]],
+  [[77,1],[81,1],[84,1],[81,1],[86,2],[84,2]],[[79,1],[83,1],[86,1],[83,1],[88,2],[86,2]],[[84,2],[88,1],[86,1],[84,2],[79,2]],[[83,2],[81,1],[79,1],[74,2],[0,2]]]},
+{id:'dream',name:'2　夢幻版',color:'#8fd8ff',tempo:86,swing:0,
+ text:'像坐在小星球上看星空：音樂盒主旋律、豎琴分解和弦、柔和的鋪底和回音。溫柔、有故事感。',
+ chords:'F Am Bb C Dm Am Bb C Bb C Am Dm Gm C F C',
+ mel:[[[81,2],[84,2],[89,3],[88,1]],[[88,2],[84,2],[81,4]],[[82,2],[86,2],[89,3],[86,1]],[[84,4],[79,2],[0,2]],
+  [[81,2],[86,2],[89,3],[91,1]],[[88,3],[84,1],[88,4]],[[86,2],[82,2],[77,2],[82,2]],[[84,6],[0,2]],
+  [[89,3],[86,1],[82,2],[86,2]],[[88,3],[84,1],[79,2],[84,2]],[[84,2],[88,2],[93,3],[88,1]],[[89,4],[86,4]],
+  [[82,2],[86,2],[91,2],[89,2]],[[88,2],[84,2],[79,2],[88,2]],[[89,4],[84,4]],[[79,2],[84,2],[76,2],[0,2]]]},
+{id:'hero',name:'3　熱血版',color:'#ff8a4c',tempo:150,swing:0,
+ text:'像要去挑戰大王：響亮的號角主旋律、有力的鼓和奔跑的低音。最刺激。',
+ chords:'Dm Bb C Dm Dm Bb C A F C Dm Bb F C Bb A',
+ mel:[[[74,1],[74,1],[81,2],[77,1],[81,1],[86,2]],[[82,2],[77,1],[82,1],[86,2],[82,2]],[[84,2],[79,1],[84,1],[88,2],[84,2]],[[86,4],[81,2],[0,2]],
+  [[74,1],[74,1],[81,2],[77,1],[81,1],[86,2]],[[82,2],[77,1],[82,1],[86,2],[82,2]],[[84,1],[86,1],[88,2],[86,1],[84,1],[79,2]],[[81,2],[85,2],[88,3],[0,1]],
+  [[89,2],[89,1],[88,1],[86,2],[84,2]],[[88,2],[88,1],[86,1],[84,2],[79,2]],[[86,2],[86,1],[84,1],[81,2],[77,2]],[[82,3],[84,1],[86,4]],
+  [[84,1],[86,1],[89,2],[86,1],[84,1],[81,2]],[[79,1],[81,1],[84,2],[88,2],[91,2]],[[89,2],[86,2],[82,2],[86,2]],[[85,2],[88,2],[81,2],[0,2]]]}
+];
 
+// ---- instruments ----
+function makeBand(ctx,out){
+ const master=ctx.createGain(); const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=4; comp.attack.value=.004; comp.release.value=.2;
+ const trim=ctx.createGain(); trim.gain.value=.8; master.connect(comp); comp.connect(trim); trim.connect(out);
+ // a small hall made from decaying noise
+ const len=Math.floor(ctx.sampleRate*1.8), ir=ctx.createBuffer(2,len,ctx.sampleRate); let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(rnd()*2-1)*Math.pow(1-i/len,2.6); }
+ const verb=ctx.createConvolver(); verb.buffer=ir; const wet=ctx.createGain(); wet.gain.value=.22; verb.connect(wet); wet.connect(master);
+ const noise=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate); { const d=noise.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=rnd()*2-1; }
+ function env(t,peak,attack,decay,send=0){ const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(peak,t+attack); g.gain.exponentialRampToValueAtTime(.0001,t+attack+decay); g.connect(master); if(send){ const s=ctx.createGain(); s.gain.value=send; g.connect(s); s.connect(verb); } return g; }
+ function osc(type,f,t,end,to,detune=0){ const o=ctx.createOscillator(); o.type=type; o.frequency.setValueAtTime(f,t); o.detune.value=detune; o.connect(to); o.start(t); o.stop(end+.05); return o; }
+ function hiss(t,dur,peak,type,freq,send=0){ const s=ctx.createBufferSource(); s.buffer=noise; const f=ctx.createBiquadFilter(); f.type=type; f.frequency.value=freq; const g=env(t,peak,.002,dur,send); s.connect(f); f.connect(g); s.start(t,rnd()*.5); s.stop(t+dur+.05); }
+ return {
+  box(m,t,v){ const f=hz(m); osc('sine',f,t,t+1.4,env(t,v,.003,1.3,.7)); osc('sine',f*3.01,t,t+.5,env(t,v*.22,.002,.4,.5)); osc('triangle',f*2,t,t+.7,env(t,v*.18,.002,.6,.4)); },
+  marimba(m,t,v){ const f=hz(m); osc('sine',f,t,t+.5,env(t,v,.004,.42,.3)); osc('sine',f*3.9,t,t+.12,env(t,v*.3,.002,.08,.1)); osc('triangle',f,t,t+.25,env(t,v*.35,.004,.2)); },
+  horn(m,t,v,dur){ const f=hz(m), lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(f*1.6,t); lp.frequency.linearRampToValueAtTime(f*4.2,t+.07); lp.frequency.linearRampToValueAtTime(f*2.4,t+dur);
+   const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+.025); g.gain.setValueAtTime(v*.8,t+Math.max(.03,dur-.05)); g.gain.exponentialRampToValueAtTime(.0001,t+dur+.08); lp.connect(g); g.connect(master); const s=ctx.createGain(); s.gain.value=.35; g.connect(s); s.connect(verb);
+   const lfo=ctx.createOscillator(), depth=ctx.createGain(); lfo.frequency.value=5.6; depth.gain.setValueAtTime(0,t); depth.gain.linearRampToValueAtTime(9,t+Math.min(.4,dur)); lfo.connect(depth); lfo.start(t); lfo.stop(t+dur+.15);
+   for(const d of [-7,7]){ const o=osc('sawtooth',f,t,t+dur+.1,lp,undefined,d); depth.connect(o.detune); } },
+  pad(notes,t,dur,v){ for(const m of notes) for(const d of [-8,8]){ const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.linearRampToValueAtTime(v,t+dur*.35); g.gain.linearRampToValueAtTime(.0001,t+dur*1.1); g.connect(master); const s=ctx.createGain(); s.gain.value=.5; g.connect(s); s.connect(verb); osc('triangle',hz(m),t,t+dur*1.1,g,undefined,d); } },
+  bass(m,t,dur,v){ const f=hz(m); osc('triangle',f,t,t+dur,env(t,v,.008,dur)); osc('sine',f/2,t,t+dur,env(t,v*.55,.008,dur*.9)); },
+  kick(t,v){ const g=env(t,v,.002,.17); const o=osc('sine',150,t,t+.2,g); o.frequency.exponentialRampToValueAtTime(45,t+.14); },
+  snare(t,v){ hiss(t,.13,v,'bandpass',1900,.25); osc('triangle',190,t,t+.09,env(t,v*.5,.002,.07)); },
+  clap(t,v){ for(const d of [0,.012,.024]) hiss(t+d,.07,v*.7,'bandpass',1300,.3); },
+  hat(t,v){ hiss(t,.035,v,'highpass',7500); },
+  cymbal(t,v){ hiss(t,.9,v,'highpass',5200,.4); }
+ };
+}
+
+// ---- arrangements: everything one eighth-note step plays ----
+function playStep(band,S,step,t,e){ const bar=Math.floor(step/8)%16, i=step%8, ch=C[S.chords.split(' ')[bar]], root=ch[0], chorus=bar>=8;
+ // melody
+ let at=0; for(const [m,len] of S.mel[bar]){ if(at===i&&m){ if(S.id==='bright'){ band.marimba(m,t,.3); if(chorus) band.box(m+12,t,.07); }
+    else if(S.id==='dream'){ band.box(m,t,.24); if(chorus) band.box(m-12,t+.012,.09); } else { band.horn(m,t,.085,len*e*.92); if(chorus) band.horn(m-12,t,.05,len*e*.9); } } at+=len; }
+ if(S.id==='bright'){
+  if(i%2===0) band.bass(root-24+(i===2||i===6?7:0),t,e*1.2,.3);
+  if(i%2===1) for(const m of ch) band.marimba(m+12,t,.045);
+  if(i===0||i===4) band.kick(t,.45); if(i===2||i===6) (chorus?band.clap:band.snare)(t,.2); band.hat(t,i%2?.05:.025);
+  if(chorus) band.box([0,1,2,1,2,1,2,1].map(k=>ch[k])[i]+24,t,.035);
+  if(i===0&&(bar===0||bar===8)) band.cymbal(t,.07);
+ } else if(S.id==='dream'){
+  if(i===0){ band.pad(ch.map(m=>m),t,e*8,.028); band.bass(root-12,t,e*5,.16); } if(i===5) band.bass(root-5,t,e*2.5,.09);
+  const harp=[ch[0],ch[1],ch[2],ch[0]+12,ch[1]+12,ch[0]+12,ch[2],ch[1]]; band.box(harp[i]+12,t,chorus?.06:.045);
+  if(chorus){ if(i===0) band.kick(t,.18); if(i===4) hat2(band,t); if(i%2===1) band.hat(t,.016); }
+ } else {
+  band.bass(root-24+(i%2?12:0),t,e*.85,.26);
+  if(i===0||i===3||i===4) band.kick(t,.55); if(i===2||i===6) band.snare(t,.34); band.hat(t,i%2?.07:.045);
+  if(i===0) band.pad(ch,t,e*8,.022);
+  if(chorus&&(i===0||i===3||i===6)) for(const m of ch) band.horn(m,t,.022,e*1.4);
+  if(i===0&&bar%4===0) band.cymbal(t,.11);
+  if((bar===7||bar===15)&&i>=4){ band.snare(t,.12+i*.03); band.snare(t+e/2,.1+i*.02); }
+ }
+}
+function hat2(band,t){ band.snare(t,.05); }
+
+return {SONGS,makeBand,playStep}; })();
+const Music={id:null,song:null,step:0,next:0,on:false,timer:null,speed:1,band:null,
+ // level themes and old names map onto the three tunes; asking for the tune already chosen carries on where it was
+ NAMES:{grass:'bright',cave:'dream',sky:'bright',boss:'hero',bright:'bright',dream:'dream',hero:'hero'},
+ start(name){ const id=this.NAMES[name]||'bright'; this.speed=1; if(id!==this.id){ this.id=id; this.song=TUNES.SONGS.find(s=>s.id===id); this.step=0; }
+  if(!SFX.ctx||this.on) return; this.band=this.band||TUNES.makeBand(SFX.ctx,SFX.music); this.next=SFX.ctx.currentTime+0.08; this.on=true; if(!this.timer) this.timer=setInterval(()=>this.tick(),30); },
+ stop(){ this.on=false; },
+ tick(){ if(!this.on||!SFX.ctx||!this.song) return; const e=60/(this.song.tempo*this.speed)/2, now=SFX.ctx.currentTime;
+  if(this.next<now-.3) this.next=now+.05; // after the page was asleep, carry on from now instead of catching up
+  while(this.next<now+0.2){ TUNES.playStep(this.band,this.song,this.step%128,this.next+(this.step%2?this.song.swing*e:0),e); this.next+=e; this.step++; } }
+};
+// which tune fits the place the player is standing in
+const levelMusic=()=>G.bossOn&&G.boss&&!G.boss.dead?'boss':G.area&&(G.area[2]==='cloud'||G.area[2]==='crystal')?'dream':G.theme.music;
+addEventListener('pointerdown',()=>{ SFX.init(); if(G.state==='title') Music.start('bright'); });
+
+/*/MUSIC*/
 // ================= three setup =================
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight);
@@ -523,7 +608,7 @@ function pollPad(){ if(G.state==='padset'){ pollPadSet(); padHint(); return; } c
  else if(st==='map'&&(edge('fire')||edge('start'))){ edge('fire')?openShop():openBook(); }
  else if(st==='select'&&(edge('fire')||edge('back'))){ if(edge('back')) goHome(); else if(SEL.chosen) unchoose(); }
  else if(st==='story'&&(edge('start')||edge('back'))){ if(edge('back')) goHome(); else skipStory(); }
- else { for(const k of ['left','right','down','jump','dash','star','fire']){
+ else { for(const k of ['left','right','up','down','jump','dash','star','fire']){
     const as=st==='select'&&k==='down'?'right':k; // upright cards are stacked: down also moves along
     if(edge(k)){ setKey(as,true); PAD.held.add(as); } else if(r[k]&&PAD.held.has(k)&&st==='play') I.down[k]=true; }
   if(st==='select'){ if(edge('up')){ setKey('left',true); setKey('left',false); } if(!r.down&&PAD.held.has('right')&&!r.right){ setKey('right',false); PAD.held.delete('right'); } } }
@@ -788,7 +873,7 @@ function loadLevel(i){
  buildTiles(TM); buildDecor(def.theme,b); mergeStatic(G.decor);
  G.start={x:3.5,y:2}; G.levelMedals=0; G.levelMedalTotal=b.e.filter(e=>e.type==='medal').length;
  for(const d of b.e) spawn(d);
- G.kills=0; G.gemGot=0; G.gemTotal=G.ents.filter(e=>e.type==='gem'&&e.x<(def.mainW||def.w)).length; // secret rooms are a bonus G.safe=null; if(G.easy&&G.boss) G.boss.hp=G.boss.max=5;
+ G.kills=0; G.gemGot=0; G.gemTotal=G.ents.filter(e=>e.type==='gem'&&e.x<(def.mainW||def.w)).length; G.safe=null; if(G.easy&&G.boss) G.boss.hp=G.boss.max=5; // gems in the secret rooms are a bonus, not part of the total
  const sp=(G.check&&G.check.lvl===i)?G.check:G.start;
  G.player=makePlayer(sp.x,sp.y); world.add(G.player.m.g);
  setArea(); G.time=def.time; G.cam.x=G.player.x; G.cam.y=G.player.y+2; G.cam.la=0;
@@ -958,15 +1043,15 @@ function sproutVine(x,y){ const v=G.vineMark; setTile(x,y,' '); if(!v) return; S
  const g=new THREE.Group(); for(let i=0;i<VINE_H*3;i++){ const yy=i/3, sw=Math.sin(i*.8)*.18; M(GEO.sphLo,i%2?EM.stem:MX.vine,.16,.24,.16,sw,yy,0,g);
   if(i%4===1){ const l=M(GEO.sph,EM.leaf,.42,.09,.2,sw+(i%8===1?.4:-.4),yy,.1,g); l.rotation.z=i%8===1?.5:-.5; } }
  M(GEO.star,MAT.gold,.5,.5,.5,0,VINE_H,.1,g); g.position.set(x+.5,v.foot,-.1);
- const e={type:'root',alive:true,x:x+.5,y:v.foot,w:1.4,h:VINE_H,t:0,tx:v.tx,ty:v.ty,m:g}; g.scale.y=.01; G.ents.push(e); world.add(g); popText('星根長出來了！按住「跳」往上爬',x+.5,y+2.4,'#a8ffb4',22); }
+ const e={type:'root',alive:true,x:x+.5,y:v.foot,w:1.4,h:VINE_H,t:0,tx:v.tx,ty:v.ty,m:g}; g.scale.y=.01; G.ents.push(e); world.add(g); popText('星根長出來了！按住 ▲ 或「跳」往上爬',x+.5,y+2.4,'#a8ffb4',22); }
 function updRoot(e,dt){ e.t+=dt; e.m.scale.y=Math.min(1,e.t/.8); }
-function climb(p){ if(p.dead||!I.down.jump||p.pound||p.dashT>0) return false;
+function climb(p){ if(p.dead||!(I.down.jump||I.down.up)||p.pound||p.dashT>0) return false;
  const e=G.ents.find(o=>o.type==='root'&&o.alive&&Math.abs(p.x-o.x)<.8&&p.y>=o.y-.3&&p.y<o.y+o.h*Math.min(1,o.t/.8)); if(!e) return false;
  p.vy=7.5; p.vx*=.6; p.x+=(e.x-p.x)*.08; p.flipT=0; p.hook=null; p.airDash=true; p.airJump=true; if(Math.random()<.25) burst(p.x,p.y,0,1,0x8cff9a,1,.1,2,.4);
  if(p.y>e.y+e.h-2.2){ warp({tx:e.tx,ty:e.ty}); popText('來到雲上了！星光撿到飽',p.x,p.y+3,'#fff6c8',24); } return true; }
-function warp(e){ const p=G.player; SFX.play('warp'); flash(.7); p.x=e.tx+.5; p.y=e.ty; p.vx=0; p.vy=0; p.dashT=0; setArea(); G.cam.x=p.x; G.cam.y=p.y+2; burst(p.x,p.y+.8,0,20,0xffe27a,4,.12,0,.6); }
+function warp(e){ const p=G.player; SFX.play('warp'); flash(.7); p.x=e.tx+.5; p.y=e.ty; p.gy=p.y; p.vx=0; p.vy=0; p.dashT=0; setArea(); G.cam.x=p.x; G.cam.y=p.y+2; burst(p.x,p.y+.8,0,20,0xffe27a,4,.12,0,.6); }
 function setArea(){ const A=G.def.areas, x=G.player?G.player.x:3; G.area=A?A.find(a=>x>=a[0]&&x<=a[1])||null:null;
- const k=G.area&&G.area[2]; if(k==='cloud') sticker('cloud'); if(k==='crystal') sticker('cave'); const view=k==='cloud'?'sky':k==='crystal'?'cave':G.def.theme; if(G.view!==view){ G.view=view; setBackdrop(view); const T=THEMES[view]; scene.fog.color.setHex(T.fog); scene.fog.near=T.fogN; scene.fog.far=T.fogF; } }
+ const k=G.area&&G.area[2]; if(k==='cloud') sticker('cloud'); if(k==='crystal') sticker('cave'); if(G.state==='play'&&G.theme) Music.start(levelMusic()); const view=k==='cloud'?'sky':k==='crystal'?'cave':G.def.theme; if(G.view!==view){ G.view=view; setBackdrop(view); const T=THEMES[view]; scene.fog.color.setHex(T.fog); scene.fog.near=T.fogN; scene.fog.far=T.fogF; } }
 function makePlayer(x,y){ const m=makePlayerModel(); dressUp(m); return {x,y,w:.7,h:.9,vx:0,vy:0,face:1,power:0,onGround:false,coyote:0,jumpBuf:0,invuln:0,dashT:0,dashCd:0,airDash:true,dashN:1,airJump:true,flipT:0,calm:0,hook:null,rushT:0,pound:0,poundT:0,combo:0,onPlat:null,prevY:y,sq:0,run:0,rotY:.9,dead:false,deadT:0,fireCd:0,m}; }
 function setPower(p,n){ p.power=n; p.h=n>0?1.3:.9; p.w=n>0?.8:.7; const m=p.m;
  m.mat.color.setHex(n===2?0xc08068:0xb4b4b4); m.mat.emissive.setHex(n===2?0xffb890:0xffffff); m.glow.visible=n===2; m.dande.g.visible=n===3; }
@@ -1041,7 +1126,7 @@ function markSafe(p){ const x=Math.floor(p.x), y=Math.floor(p.y+.01)-1; const fi
  if(!firm(tile(x-1,y))||!firm(tile(x,y))||!firm(tile(x+1,y))) return; for(let dx=-2;dx<=2;dx++) for(let dy=0;dy<=1;dy++){ const c=tile(x+dx,y+dy); if(c==='^'||c==='L') return; }
  G.safe={x:x+.5,y:y+1}; }
 function rescue(){ const p=G.player, s=G.safe||(G.check&&G.check.lvl===G.lvl?G.check:G.start);
- p.x=s.x; p.y=s.y; p.prevY=s.y; p.vx=0; p.vy=0; p.dashT=0; p.rushT=0; p.pound=0; p.hook=null; p.flipT=0; p.onPlat=null; p.airDash=true; p.airJump=true; p.invuln=2.5; setArea(); G.cam.x=p.x; G.cam.y=p.y+2;
+ p.x=s.x; p.y=s.y; p.gy=s.y; p.prevY=s.y; p.vx=0; p.vy=0; p.dashT=0; p.rushT=0; p.pound=0; p.hook=null; p.flipT=0; p.onPlat=null; p.airDash=true; p.airJump=true; p.invuln=2.5; setArea(); G.cam.x=p.x; G.cam.y=p.y+2;
  flash(.55); SFX.play('power'); burst(p.x,p.y+.8,0,24,0x9dffce,5,.13,0,.7); popText(['沒關係，再來一次！','差一點點！加油！','你可以的！'][Math.floor(Math.random()*3)],p.x,p.y+2.6,'#c8ffd8',24); }
 function die(lava){ const p=G.player; if(p.dead) return; if(G.easy){ rescue(); return; } p.dead=true; p.deadT=0; p.vy=17; p.pound=0; p.dashT=0; G.state='dying'; G.stateT=0; Music.stop(); SFX.play('die'); shake(.3);
  if(lava) burst(p.x,p.y+.5,0,30,0xff6a00,6,.16,5,.9,4); }
@@ -1104,7 +1189,7 @@ function updPlayer(p,dt,wasPlat){
   if(p.pound===2){ const ty=Math.floor(p.y)-1; for(let x=Math.floor(p.x-p.w/2+.02);x<=Math.floor(p.x+p.w/2-.02);x++){ const c=tile(x,ty); if('?PMDWV'.includes(c)&&c!==' ') hitBox(x,ty,true); } poundImpact(p); }
   p.vy=0; p.onGround=true; p.airDash=true; p.dashN=H.airDashes; p.airJump=true; p.combo=0; }
  else p.onGround=false;
- if(p.onGround&&!p.onPlat) markSafe(p);
+ if(p.onGround){ p.gy=p.y; if(!p.onPlat) markSafe(p); }
  if(r.ceil){ p.vy=-1; let best=r.ceil[0]; for(const x of r.ceil) if(Math.abs(x+.5-p.x)<Math.abs(best+.5-p.x)) best=x; hitBox(best,Math.floor(p.y+p.h),false); if(p.pound===1) p.pound=0; }
  // hazards
  const x0=Math.floor(p.x-p.w/2+.05), x1=Math.floor(p.x+p.w/2-.05), y0=Math.floor(p.y), y1=Math.floor(p.y+p.h);
@@ -1133,7 +1218,7 @@ function interact(p){ if(p.dead) return;
   else if(e.type==='goal'&&G.state==='play'&&Math.abs(p.x-e.x)<.6&&!(e.arm>T)) clearLevel(e);
   else if(e.type==='wind'){ p.windT=.06; if(p.gliding) p.vy=Math.min(p.vy+95*STEP,9.5); else if(!p.onGround&&p.vy<5) p.vy+=34*STEP; }
   else if(e.type==='door'){ if(e.portal){ if(Math.abs(p.x-e.x)<.8) warp(e); }
-   else { if(!e.told&&Math.abs(p.x-e.x)<2){ e.told=true; popText('樹洞！站在洞口按 ↓',e.x,e.y+3,'#ffe27a',20); } if(I.hit.down&&p.onGround&&Math.abs(p.x-e.x)<.7) warp(e); } }
+   else { if(!e.told&&Math.abs(p.x-e.x)<2){ e.told=true; popText('樹洞！站在洞口按 ▲ 或 ▼',e.x,e.y+3,'#ffe27a',20); } if((I.hit.down||I.hit.up)&&p.onGround&&Math.abs(p.x-e.x)<.7) warp(e); } }
  } }
 
 // ================= entity updates =================
@@ -1248,7 +1333,7 @@ function bossDamage(e,n){ e.hp-=n; e.inv=1; SFX.play('bosshit'); shake(.3); G.hi
 function bossGone(e){ bigWord('打敗大王！',4); confetti(110); if(!FX.lite) for(let i=0;i<7;i++) setTimeout(()=>{ if(G.state==='play') firework(e.x+rand(-7,7),rand(6,10)); },i*180); sticker('boss'); G.timeScale=1; SFX.play('medal'); const g=makeGoal(G.player.x<184?192.5:176.5,4); g.alive=true; g.arm=T+1; G.ents.push(g); world.add(g.m); burst(g.x,6,0,40,0xffd23f,8,.15,4,1);
  for(let i=0;i<12;i++){ const gm=spawn({type:'gem',x:Math.floor(e.x)+i-6,y:6+Math.floor(Math.random()*3)}); }
  $('#bossbar').classList.add('hidden'); popText('打倒史萊姆大王！',g.x,8,'#ffd23f',34); }
-function startBoss(){ G.bossOn=true; const gx=G.def.arenaGate; G.safe={x:gx+4.5,y:4}; // a rescue must never put the player outside the arena SFX.play('gate'); shake(.4); Music.start('boss');
+function startBoss(){ G.bossOn=true; const gx=G.def.arenaGate; G.safe={x:gx+4.5,y:4}; SFX.play('gate'); shake(.4); Music.start('boss'); // the safe spot keeps a rescue inside the arena
  G.gate=new THREE.Group(); world.add(G.gate); for(let y=4;y<16;y++){ G.tiles[y][gx]='S'; const m=M(GEO.tile,EM.gate,1,1,1,gx+.5,y+.5+12,0,G.gate); m.userData.ty=y+.5; }
  $('#bossbar').classList.remove('hidden'); $('#bossfill').style.width='100%'; if(G.boss) G.boss.inv=1.5; popText('史萊姆大王出現了！',G.player.x+6,9,'#ff7ab0',30);
  talkOnce('boss',bossTalk,()=>{ if(G.state==='storyEnd') G.state='play'; }); }
@@ -1346,9 +1431,14 @@ function updCamera(dt,auto){ const p=G.player, c=G.cam; const aspect=VIEW.w/VIEW
  const halfH=Math.tan(20*Math.PI/180)*dist, halfW=halfH*aspect;
  let tx,ty;
  if(auto){ tx=c.x+dt*3; if(tx>G.W-halfW) tx=halfW; c.x=tx; ty=6; }
- else { c.la=lerp(c.la,p.face*2.2+p.vx*.15,dt*2); tx=p.x+c.la; ty=p.dead?c.y:p.y+1.5; const tall=aspect<1&&!p.dead, falling=tall&&!p.onGround&&p.vy<0; if(falling) ty-=Math.min(3.2,-p.vy*.18); // upright: show where the fall will land
+ else { c.la=lerp(c.la,p.face*2.2+p.vx*.15,dt*2); tx=p.x+c.la; const tall=aspect<1&&!p.dead, gy=p.gy===undefined?p.y:p.gy, cave=G.area&&G.area[2]==='crystal';
+   // the camera holds still through ordinary jumps (bobbing with every jump makes players dizzy): it only moves when the
+   // player lands somewhere new, climbs near the top of the picture, or drops below where the jump began
+   ty=Math.max(cave?(aspect<1?3.5:G.theme.camMinY):gy+1.5, p.y+1.5-Math.max(halfH*(cave?.82:.7),3)); if(p.dead) ty=c.y;
+   const falling=!p.dead&&!cave&&!p.onGround&&p.vy<0&&p.y<gy-1; if(falling) ty=p.y+1.5-Math.min(tall?3.2:2,-p.vy*.18); // show where a long fall will land
    c.x=lerp(c.x,tx,Math.min(1,dt*5)); c.y=lerp(c.y,ty,Math.min(1,dt*(falling?7:3.5)));
-   if(tall) c.y=Math.min(c.y,p.y+1.5+halfH*.04); } // and keep the feet no lower than 69% of the height
+   // hard limits: feet stay above the touch buttons (upright, 66% down) or near the bottom (sideways), the head stays in the picture
+   if(!p.dead){ c.y=Math.max(c.y,p.y+p.h+.2-halfH*.82); c.y=Math.min(c.y,tall?p.y+1.5-halfH*.01:p.y+1.5+halfH*.2); } }
  const AR=G.area; let minX=(AR?AR[0]:0)+halfW-.5, maxX=(AR?AR[1]+1:G.W)-halfW+.5; if(G.bossOn&&G.def.arenaGate) minX=Math.max(minX,G.def.arenaGate+halfW-.5);
  if(aspect>=1&&!$('#touch').classList.contains('hidden')) minX-=halfW*.36; // sideways on a phone: leave room so the start is not under the left buttons
  c.x=maxX>minX?clamp(c.x,minX,maxX):(AR?(AR[0]+AR[1]+1)/2:G.W/2); if(aspect<1) c.y=Math.max(c.y,2.5); else { c.y=Math.max(c.y,G.theme.camMinY); if(G.H) c.y=Math.min(c.y,G.H-halfH+1); } // upright: always follow the player
@@ -1391,7 +1481,7 @@ function afterClear(){ const l=G.lvl, secret=G.goal&&G.goal.secret; G.cleared.ad
  G.best[l]=Math.max(G.best[l]||0,stars); sticker('first'); if(secret) sticker('secret'); if(stars===3) sticker('perfect'); if(!META.heroes.includes(G.hero)) META.heroes.push(G.hero); if(META.heroes.length>=3) sticker('trio'); saveGame();
  showResult(stars,[['抵達終點',true,''],['星光收集一半以上',gemOk,gems+' / '+G.gemTotal],['找齊星星徽章',medalOk,Math.min(G.levelMedals,G.levelMedalTotal)+' / '+G.levelMedalTotal]],
   ()=>{ if(l===3){ playStory(finale()); return; } talkOnce('post'+l+(secret?'s':''),secret?POST_SECRET:POST[l],()=>showMap(G.mapSel)); }); }
-function showResult(stars,rows,then){ G.state='msg'; G.resultAt=performance.now(); Music.stop();
+function showResult(stars,rows,then){ G.state='msg'; G.resultAt=performance.now(); Music.start('bright');
  for(const id of ['#hud','#touch','#bossbar']) $(id).classList.add('hidden');
  const head=['過關了！','好棒！','完美過關！'][stars-1];
  $('#msg').classList.add('result'); $('#msgTitle').textContent=head;
@@ -1590,7 +1680,7 @@ function startGame(){ SFX.init(); SEL.from='title'; showSelect(); }
 function goHome(){ if(G.state==='select') G.hero=SEL.prev||G.hero;
  if(G.state==='story'&&STORY.key) G.seen.delete(STORY.key); // a talk left half-way is told again next time
  clearFx(); STORY.key=null; STORY.done=null; saveGame(); PLAYING=false;
- Music.stop(); G.state='title'; G.cardThen=null; G.check=null; G.timeScale=1; G.hitstop=0; G.clearDone=0; SEL.chosen=false;
+ Music.start('bright'); G.state='title'; G.cardThen=null; G.check=null; G.timeScale=1; G.hitstop=0; G.clearDone=0; SEL.chosen=false;
  for(const id of ['#story','#hud','#touch','#map','#card','#msg','#select','#bossbar','#padSet','#shop','#book']) $(id).classList.add('hidden');
  G.resultAt=0; $('#msg').classList.remove('result'); for(const k in I.down) I.down[k]=false; I.hit={}; loadLevel(0); $('#hud').classList.add('hidden'); $('#title').classList.remove('hidden'); setupTitle(); }
 for(const id of ['#msgHome','#mapHome','#selHome']) $(id).onclick=e=>{ e.currentTarget.blur(); goHome(); };
@@ -1602,11 +1692,11 @@ function restartAfterDeath(){ G.lives--; saveGame(); if(G.lives<=0){ gameOver();
 function clearLevel(goal){ bigWord('過關！',3); FX.fire=0; G.state='clear'; G.stateT=0; G.goal=goal; Music.stop(); SFX.play('clear'); const p=G.player; p.vx=0; p.dashT=0; p.pound=0; burst(goal.x,goal.y+1.5,0,40,0xd0a0ff,7,.15,0,1); flash(.4); }
 function gameOver(){ Music.stop(); G.state='msg'; $('#msgTitle').textContent='GAME OVER'; $('#msgText').innerHTML='分數：'+Math.floor(G.score)+'<br>要從這一關重新開始嗎？'; $('#msgBtn').textContent='再挑戰一次！';
  $('#msgBtn').onclick=()=>{ $('#msg').classList.add('hidden'); G.lives=5; G.score=0; G.gems=0; G.check=null; enterLevel(G.lvl); }; $('#msg').classList.remove('hidden'); }
-function winGame(end){ confetti(120); recordEnding(end||'home'); saveGame(); G.state='msg'; $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); const tot=G.medalsGot.size, E=end==='together'?['結局二：一起看星星',HERO().name+'讓星星亮回來，也幫大王找回了朋友。','帶著星光回家']:['結局一：星光歸位',HERO().name+'把星星全部帶回來了！','邀大王一起看星星'];
+function winGame(end){ Music.start(end==='together'?'dream':'bright'); confetti(120); recordEnding(end||'home'); saveGame(); G.state='msg'; $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); const tot=G.medalsGot.size, E=end==='together'?['結局二：一起看星星',HERO().name+'讓星星亮回來，也幫大王找回了朋友。','帶著星光回家']:['結局一：星光歸位',HERO().name+'把星星全部帶回來了！','邀大王一起看星星'];
  $('#msgTitle').textContent=E[0]; $('#msgText').innerHTML=E[1]+'<br>'+(endingsSeen().length>1?'兩個結局都看過了！':'另一個結局：回地圖再打一次天空要塞，選「'+E[2]+'」。')+'<br>最終分數：<b>'+Math.floor(G.score)+'</b>　星星徽章：<b>'+tot+'/'+MEDALS_ALL+'</b>'+(tot>=MEDALS_ALL?'<br>🌟 全收集！你是真正的星星大師！':'<br>回到地圖，把 '+MEDALS_ALL+' 枚星星徽章全部找出來吧！（提示：風車山谷有秘密出口）');
  $('#msgBtn').textContent='回到地圖'; $('#msgBtn').onclick=()=>{ $('#msg').classList.add('hidden'); showMap(3); }; $('#msg').classList.remove('hidden'); SFX.play('clear'); }
 function togglePause(){ if(G.state==='play'){ G.state='pause'; Music.stop(); $('#msgTitle').textContent='暫停'; $('#msgText').textContent='按 P 或 Esc 繼續'; $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=togglePause; $('#msg').classList.remove('hidden'); }
- else if(G.state==='pause'){ G.state='play'; $('#msg').classList.add('hidden'); Music.start(G.theme.music); if(G.bossOn) Music.start('boss'); } }
+ else if(G.state==='pause'){ G.state='play'; $('#msg').classList.add('hidden'); Music.start(levelMusic()); } }
 $('#startBtn').onclick=titleStart; $('#contBtn').onclick=continueGame;
 
 /*STORY*/
@@ -1660,9 +1750,9 @@ function bossFace(){ if(BOSS_FACE) return BOSS_FACE; const sc=new THREE.Scene();
  const c=document.createElement('canvas'); c.width=c.height=192; c.getContext('2d').drawImage(renderer.domElement,0,renderer.domElement.height-S*pr,S*pr,S*pr,0,0,192,192);
  renderer.setScissorTest(false); renderer.setViewport(0,0,innerWidth,innerHeight); return BOSS_FACE=c.toDataURL(); }
 
-function playStory(steps,done){ if(G.state!=='story'){ STORY.hud=!$('#hud').classList.contains('hidden'); STORY.touch=!$('#touch').classList.contains('hidden'); }
+function playStory(steps,done){ if(G.state!=='story'){ STORY.tune=Music.on?Music.id:null; STORY.hud=!$('#hud').classList.contains('hidden'); STORY.touch=!$('#touch').classList.contains('hidden'); }
  for(const id of ['#hud','#touch','#map','#card','#msg']) $(id).classList.add('hidden');
- G.state='story'; STORY.steps=steps; STORY.done=done; $('#story').classList.remove('hidden'); I.hit={}; for(const k in I.down) I.down[k]=false; showStep(0); }
+ Music.start('dream'); G.state='story'; STORY.steps=steps; STORY.done=done; $('#story').classList.remove('hidden'); I.hit={}; for(const k in I.down) I.down[k]=false; showStep(0); }
 function showStep(i){ const s=STORY.steps[i]; STORY.i=i; STORY.n=0; STORY.wait=0; STORY.age=0; STORY.sel=0;
  const box=$('#story'), img=$('#stImg'), fig=$('#stFig'), face=$('#stFace');
  box.classList.toggle('pic',!!s.img);
@@ -1687,7 +1777,7 @@ function skipStory(){ if(G.state!=='story') return; const c=STORY.steps.findInde
  if(c>=0){ if(c!==STORY.i) showStep(c); STORY.n=STORY.steps[c].text.length; $('#stText').textContent=STORY.steps[c].text; revealed(); return; }
  endStory(); }
 function endStory(){ STORY.key=null; $('#story').classList.add('hidden'); if(STORY.hud) $('#hud').classList.remove('hidden'); if(STORY.touch) $('#touch').classList.remove('hidden');
- G.state='storyEnd'; I.hit={}; const f=STORY.done; STORY.done=null; f&&f(); }
+ G.state='storyEnd'; I.hit={}; if(STORY.tune) Music.start(STORY.tune); else Music.stop(); const f=STORY.done; STORY.done=null; f&&f(); }
 function updStory(dt){ if(G.state!=='story') return; const s=STORY.steps[STORY.i]; STORY.age+=dt;
  if(!stepFull()){ STORY.n+=dt*28; $('#stText').textContent=s.text.slice(0,Math.floor(STORY.n)); if(stepFull()) revealed(); }
  else { STORY.wait+=dt; if(s.auto&&STORY.wait>s.auto){ if(STORY.i+1<STORY.steps.length) showStep(STORY.i+1); else endStory(); return; } }

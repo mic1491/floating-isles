@@ -48,9 +48,9 @@ function bossFace(){ if(BOSS_FACE) return BOSS_FACE; const sc=new THREE.Scene();
  const c=document.createElement('canvas'); c.width=c.height=192; c.getContext('2d').drawImage(renderer.domElement,0,renderer.domElement.height-S*pr,S*pr,S*pr,0,0,192,192);
  renderer.setScissorTest(false); renderer.setViewport(0,0,innerWidth,innerHeight); return BOSS_FACE=c.toDataURL(); }
 
-function playStory(steps,done){ if(G.state!=='story'){ STORY.hud=!$('#hud').classList.contains('hidden'); STORY.touch=!$('#touch').classList.contains('hidden'); }
+function playStory(steps,done){ if(G.state!=='story'){ STORY.tune=Music.on?Music.id:null; STORY.hud=!$('#hud').classList.contains('hidden'); STORY.touch=!$('#touch').classList.contains('hidden'); }
  for(const id of ['#hud','#touch','#map','#card','#msg']) $(id).classList.add('hidden');
- G.state='story'; STORY.steps=steps; STORY.done=done; $('#story').classList.remove('hidden'); I.hit={}; for(const k in I.down) I.down[k]=false; showStep(0); }
+ Music.start('dream'); G.state='story'; STORY.steps=steps; STORY.done=done; $('#story').classList.remove('hidden'); I.hit={}; for(const k in I.down) I.down[k]=false; showStep(0); }
 function showStep(i){ const s=STORY.steps[i]; STORY.i=i; STORY.n=0; STORY.wait=0; STORY.age=0; STORY.sel=0;
  const box=$('#story'), img=$('#stImg'), fig=$('#stFig'), face=$('#stFace');
  box.classList.toggle('pic',!!s.img);
@@ -75,7 +75,7 @@ function skipStory(){ if(G.state!=='story') return; const c=STORY.steps.findInde
  if(c>=0){ if(c!==STORY.i) showStep(c); STORY.n=STORY.steps[c].text.length; $('#stText').textContent=STORY.steps[c].text; revealed(); return; }
  endStory(); }
 function endStory(){ STORY.key=null; $('#story').classList.add('hidden'); if(STORY.hud) $('#hud').classList.remove('hidden'); if(STORY.touch) $('#touch').classList.remove('hidden');
- G.state='storyEnd'; I.hit={}; const f=STORY.done; STORY.done=null; f&&f(); }
+ G.state='storyEnd'; I.hit={}; if(STORY.tune) Music.start(STORY.tune); else Music.stop(); const f=STORY.done; STORY.done=null; f&&f(); }
 function updStory(dt){ if(G.state!=='story') return; const s=STORY.steps[STORY.i]; STORY.age+=dt;
  if(!stepFull()){ STORY.n+=dt*28; $('#stText').textContent=s.text.slice(0,Math.floor(STORY.n)); if(stepFull()) revealed(); }
  else { STORY.wait+=dt; if(s.auto&&STORY.wait>s.auto){ if(STORY.i+1<STORY.steps.length) showStep(STORY.i+1); else endStory(); return; } }
