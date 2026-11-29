@@ -8,7 +8,8 @@
 import argparse, hashlib, os, re, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = ('BG', 'PACK', 'ART')                      # 這三行是 base64 資料，各佔一整行
+DATA = ('THREE', 'BG', 'PACK', 'ART')   # 不用讀的大段內容：程式庫和三行 base64 資料
+OPTIONAL = ('THREE',)                   # 舊版遊戲檔從網路載入 Three.js，沒有這一段
 COPIES = (('MUSIC', 'music/music.js', '/*/MUSIC*/'),
           ('STORY', 'blender/story.js', '/*ART*/const ART='))
 # 看起來像程式、其實只是英文說明的註解（開頭幾個字）
@@ -27,6 +28,8 @@ def write(path, text):
 
 
 def data_line(name):
+    if name == 'THREE':
+        return re.compile(r'^<script>/\*THREE\*/$.*?^/\*/THREE\*/</script>$', re.M | re.S)
     return re.compile(r'^/\*%s\*/const \w+=.*$' % name, re.M)
 
 
@@ -39,8 +42,10 @@ def strip_data(html):
     kept = {}
     for name in DATA:
         found = data_line(name).findall(html)
+        if not found and name in OPTIONAL:
+            continue
         if len(found) != 1:
-            sys.exit('錯誤：資料行 %s 應該剛好一行，實際找到 %d 行' % (name, len(found)))
+            sys.exit('錯誤：資料段 %s 應該剛好一段，實際找到 %d 段' % (name, len(found)))
         kept[name] = found[0]
         html = data_line(name).sub('', html)
     return html, kept
@@ -132,8 +137,13 @@ def check(html_path):
     if holder_line('PACK').search(html):
         sys.exit('這是精簡版，請先 merge 再檢查')
     strip_data(html)
-    print('✔ 三段資料行都在')
-    bad = 0
+    print('✔ 大段資料都在')
+    if re.search(r'<(script|link|img|audio)\b[^>]*\b(src|href)=["\']https?:', strip_data(html)[0]):
+        bad_net = True
+        print('✘ 有需要連網才能載入的內容，離線會玩不了')
+    else:
+        bad_net = False
+    bad = int(bad_net)
     js, base = script_of(html)
     node = shutil.which('node')
     if node:
@@ -169,8 +179,8 @@ def check(html_path):
 def slim(html_path, slim_path):
     html = read(html_path)
     stamp = code_hash(html)
-    for name in DATA:
-        note = '/*@@DATA:%s:%s@@ 圖片或模型資料已抽出。請原封不動保留這一行。*/' % (name, stamp)
+    for name in strip_data(html)[1]:
+        note = '/*@@DATA:%s:%s@@ 大段資料已抽出。請原封不動保留這一行。*/' % (name, stamp)
         html = data_line(name).sub(lambda m: note, html)
     write(slim_path, html)
     print('已產生 %s（%d KB）' % (slim_path, len(html.encode()) // 1024))
@@ -180,7 +190,7 @@ def merge(html_path, slim_path, force):
     old = read(html_path)
     new = read(slim_path)
     _, kept = strip_data(old)
-    for name in DATA:
+    for name in kept:
         found = holder_line(name).findall(new)
         if len(found) != 1:
             sys.exit('錯誤：精簡版裡的 %s 保留行應該剛好一行，實際 %d 行' % (name, len(found)))
