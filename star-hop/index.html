@@ -141,7 +141,14 @@ canvas{display:block}
 /* held upright: the picture fills the whole screen and the buttons float over the bottom of it */
 @media (orientation:portrait){#touch{--u:min(1px,calc(100vw/390));height:calc(184*var(--u) + var(--sb));background:none}
  #touch .tb{background:rgba(14,10,40,.34);border-color:rgba(255,255,255,.75);box-shadow:0 3px 10px rgba(0,0,0,.35)}}
-body.touch .keys,body.touch .mapHint{display:none}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
+body.touch .keys,body.touch .mapHint{display:none}
+#keyHint{position:fixed;left:12px;bottom:12px;z-index:5;display:flex;gap:8px;pointer-events:none;transition:opacity .5s}
+#keyHint span{display:flex;align-items:center;gap:8px;background:rgba(20,16,40,.6);border:2px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 14px 5px 6px;color:#fff;font-weight:900;font-size:15px;text-shadow:0 1px 0 #000;white-space:nowrap}
+#keyHint b{background:#ffd23f;color:#3a1e00;text-shadow:none;border-radius:999px;padding:1px 10px}
+#keyHint span.faint{opacity:.35}
+#bossbar:not(.hidden)~#keyHint{bottom:78px}body.padon #keyHint{bottom:30px}body.padon #bossbar:not(.hidden)~#keyHint{bottom:78px}
+body.touch #keyHint{display:none}
+.pkeys{display:grid;grid-template-columns:auto auto;gap:3px 18px;justify-content:center;text-align:left;font-size:15px;margin:0 auto 10px}.pkeys b{color:#ffd23f;text-align:right}body.touch #mute{top:calc(6px + env(safe-area-inset-top,0px));bottom:auto;right:8px;width:34px;height:34px;font-size:17px}
 body.touch #hud:not(.hidden)~#mute{top:calc(66px + env(safe-area-inset-top,0px))}
 body.touch #bossbar{top:62px;bottom:auto}
 @media (max-height:520px){.homeBtn{top:3px;padding:3px 10px;font-size:11px}body.touch #select .cards{margin-top:10px}}
@@ -232,6 +239,7 @@ body.padon #touch{opacity:0;pointer-events:none}body.padon .screen:not(#select){
   <button class="pill" id="pauseBtn" title="暫停 (P)">⏸ 暫停</button>
 </div>
 <div id="bossbar" class="hidden"><div>👑 史萊姆大王</div><div class="bar"><i id="bossfill"></i></div></div>
+<div id="keyHint" class="hidden"></div>
 <div id="pops"></div>
 <div id="flash"></div>
 
@@ -629,7 +637,7 @@ function pollPad(){ if(G.state==='padset'){ pollPadSet(); padHint(); return; } c
  // a controller the browser does not know opens the setup by itself the first time it is touched on the title screen
  if(PAD.unknown&&!PAD.asked&&G.state==='title'){ const g=padList().find(p=>p.id===PAD.id); if(g&&g.buttons.some(b=>b.pressed)){ PAD.asked=true; PAD.seen=true; openPadSet(); return; } }
  const prev=PAD.prev, edge=k=>r[k]&&!prev[k]; PAD.prev=r;
- if(Object.keys(r).some(edge)){ PAD.seen=true; document.body.classList.add('padon'); SFX.init(); }
+ if(Object.keys(r).some(edge)){ PAD.seen=true; KH.pad=true; document.body.classList.add('padon'); SFX.init(); }
  const st=G.state;
  for(const k of [...PAD.held]) if(!r[k]){ setKey(k,false); PAD.held.delete(k); }
  if(st==='title'){ if(edge('jump')||edge('start')){ readSave()?continueGame():startGame(); I.hit={}; } else if(edge('star')) titleStart(); else if(edge('dash')) $('#modeTitle').click(); }
@@ -648,6 +656,19 @@ function pollPad(){ if(G.state==='padset'){ pollPadSet(); padHint(); return; } c
 addEventListener('gamepadconnected',()=>{ PAD.seen=true; popPad('🎮 手把已連接'); });
 function popPad(t){ const el=document.getElementById('padToast'); if(!el) return; el.textContent=t; el.classList.add('on'); clearTimeout(popPad.t); popPad.t=setTimeout(()=>el.classList.remove('on'),2200); }
 addEventListener('touchstart',()=>document.body.classList.remove('padon'),{passive:true});
+// ---- on-screen key hint (computers and gamepads): faint once an attack has been used a few times in a level ----
+const KH={pad:false,uses:{star:0,fire:0},html:'',fireTip:false};
+for(const t of ['keydown','mousedown']) addEventListener(t,()=>{ KH.pad=false; });
+function padKeyName(k){ return PAD.custom?(k==='star'?'技能鍵':'火鍵'):(k==='star'?'Ⓨ':'Ⓑ'); }
+function updKeyHint(){ const el=$('#keyHint'), p=G.player, show=G.state==='play'&&p&&!isTouch;
+ el.classList.toggle('hidden',!show); if(!show) return;
+ const chip=(k,mouse,name)=>`<span class="${KH.uses[k]>=3?'faint':''}"><b>${KH.pad?padKeyName(k):'🖱 '+mouse}</b>${name}</span>`;
+ const html=chip('star','左鍵',HERO().skill)+(p.power===2?chip('fire','右鍵','火球'):'');
+ if(html!==KH.html){ KH.html=html; el.innerHTML=html; } }
+function pauseKeys(){ const rows=KH.pad
+  ?[['搖桿','移動'],[PAD.custom?'跳鍵':'Ⓐ','跳躍'],[PAD.custom?'衝鍵':'Ⓧ','衝刺'],[padKeyName('star'),HERO().skill],[padKeyName('fire'),'火球（吃到火焰水晶後）'],[PAD.custom?'開始鍵':'☰','繼續']]
+  :[['← → / A D','移動'],['空白鍵 / ↑','跳躍（空中再按＝二段跳）'],['X / Shift','衝刺'],['滑鼠左鍵 / V',HERO().skill],['滑鼠右鍵 / C','火球（吃到火焰水晶後）'],['↓ / S','空中重踩、進樹洞'],['P / Esc','繼續']];
+ return '<div class="pkeys">'+rows.map(([k,n])=>`<b>${k}</b><span>${n}</span>`).join('')+'</div>'; }
 function toggleMute(){ SFX.muted=!SFX.muted; if(SFX.master) SFX.master.gain.value=SFX.muted?0:0.5; $('#mute').textContent=SFX.muted?'🔇':'🔊'; }
 $('#mute').onclick=()=>{ SFX.init(); toggleMute(); };
 
@@ -1144,7 +1165,7 @@ function collect(e){ const p=G.player; e.alive=false; world.remove(e.m);
  if(e.type==='medal'){ SFX.play('medal'); G.medalsGot.add(e.key); G.levelMedals++; if(G.medalsGot.size>=8) sticker('medals'); saveGame(); addScore(2000,e.x,e.y+1,'#ffd23f'); burst(e.x,e.y+.5,0,30,0xffd23f,7,.14,5,.9); flash(.35); }
  if(e.type==='fruit'){ SFX.play('power'); setPower(p,Math.max(1,p.power)); p.growT=.6; addScore(1000,e.x,e.y+1,'#ffb3c6'); burst(p.x,p.y+.8,0,20,0xff5d8f,5,.12,0,.6); }
  if(e.type==='dande'){ SFX.play('power'); setPower(p,3); p.growT=.6; addScore(1000,e.x,e.y+1,'#c8ffd8'); burst(p.x,p.y+.8,0,25,0xffffff,5,.1,-2,.9); popText('蒲公英！空中按住跳躍可以滑翔',p.x,p.y+3,'#c8ffd8',20); }
- if(e.type==='crystal'){ SFX.play('power'); setPower(p,2); p.growT=.6; addScore(1000,e.x,e.y+1,'#ffb340'); burst(p.x,p.y+.8,0,25,0xff8a1a,6,.12,0,.6); }
+ if(e.type==='crystal'){ if(!isTouch&&!KH.fireTip){ KH.fireTip=true; popPad(KH.pad?'🔥 按 '+padKeyName('fire')+' 發射火球！':'🔥 按滑鼠右鍵發射火球！'); } SFX.play('power'); setPower(p,2); p.growT=.6; addScore(1000,e.x,e.y+1,'#ffb340'); burst(p.x,p.y+.8,0,25,0xff8a1a,6,.12,0,.6); }
  updHud(); }
 function stompKill(e){ praise(e); e.dead=true; e.deadT=0; SFX.play('stomp'); const p=G.player; p.combo++; const tbl=[100,200,400,800,1000,2000,4000,8000];
  if(p.combo>tbl.length){ oneUp(); } else addScore(tbl[p.combo-1],e.x,e.y+1.2,p.combo>2?'#ffd23f':'#fff');
@@ -1184,12 +1205,12 @@ function step(dt){
 function updPlayer(p,dt,wasPlat){
  if(I.hit.jump) p.jumpBuf=G.easy?.22:.14; else p.jumpBuf-=dt; p.starCd=(p.starCd||0)-dt; p.throwT=(p.throwT||0)-dt;
  const H=HERO(); p.rushT-=dt;
- if(I.hit.star&&p.pound===0) useSkill(p);
+ if(I.hit.star&&p.pound===0){ KH.uses.star++; useSkill(p); }
  if(G.hero==='luya') regrow(p,dt); p.gliding=false; p.windT=(p.windT||0)-dt;
  p.coyote=p.onGround?(G.easy?.2:.1):p.coyote-dt; p.invuln-=dt; p.dashCd-=dt; p.fireCd-=dt;
  if(I.hit.dash&&p.dashCd<=0&&p.pound===0&&(p.onGround||p.airDash)){ p.dashT=.2; p.dashCd=H.airDashes>1?.26:.45; if(!p.onGround) spendAirDash(p); p.hook=null; p.vy=0; SFX.play('dash'); const L=I.down.left,R=I.down.right; if(L&&!R) p.face=-1; if(R&&!L) p.face=1; }
  if(I.hit.down&&!p.onGround&&p.pound===0&&p.dashT<=0){ p.pound=1; p.poundT=.16; p.vx=0; p.vy=0; SFX.play('spin'); }
- if(I.hit.fire&&p.power===2&&p.fireCd<=0&&G.ents.filter(e=>e.type==='fire').length<3){ p.fireCd=.18; SFX.play('fire'); const f={type:'fire',alive:true,x:p.x+p.face*.4,y:p.y+.6,w:.35,h:.35,vx:p.face*14,vy:-3,life:2,m:new THREE.Mesh(GEO.sphLo,EM.fire)}; f.m.scale.set(.2,.2,.2); G.ents.push(f); world.add(f.m); }
+ if(I.hit.fire&&p.power===2&&p.fireCd<=0&&G.ents.filter(e=>e.type==='fire').length<3){ p.fireCd=.18; KH.uses.fire++; SFX.play('fire'); const f={type:'fire',alive:true,x:p.x+p.face*.4,y:p.y+.6,w:.35,h:.35,vx:p.face*14,vy:-3,life:2,m:new THREE.Mesh(GEO.sphLo,EM.fire)}; f.m.scale.set(.2,.2,.2); G.ents.push(f); world.add(f.m); }
  const fallV=p.vy;
  if(p.dashT>0){ p.dashT-=dt; const rush=p.rushT>0; p.vx=p.face*(rush?23:19); p.vy=0; if(rush){ for(let q=0;q<3;q++) burst(p.x-p.face*(.4+q*.35),p.y+p.h*.45,.1,2,q?0xff6a00:0xffd23f,1.6,.4-q*.07,-1,.4); } else if(Math.random()<.6) burst(p.x-p.face*.3,p.y+p.h*.5,0,1,p.power===2?0xffb000:0x7ff3e6,1,.22,0,.25); if(p.dashT<=0) p.vx=p.face*H.run; }
  else if(p.hook){ updHook(p,dt); }
@@ -1720,7 +1741,7 @@ for(const id of ['#msgHome','#mapHome','#selHome']) $(id).onclick=e=>{ e.current
 $('#pauseBtn').onclick=e=>{ e.currentTarget.blur(); togglePause(); };
 function newGame(){ G.lives=5; G.gems=0; G.score=0; G.check=null; G.medalsGot=new Set(); G.unlocked=new Set([0]); G.cleared=new Set(); $('#title').classList.add('hidden'); $('#msg').classList.add('hidden'); G.seen=new Set(); G.best={}; PLAYING=true; playStory(introPages(),()=>showMap(0)); }
 function talkOnce(key,steps,then){ if(G.seen.has(key)||!steps){ then(); return; } G.seen.add(key); STORY.key=key; playStory(steps(),then); }
-function enterLevel(i){ loadLevel(i); const d=LEVELS[i]; talkOnce('pre'+i,PRE[i],()=>showCard(d.name,G.easy?'🌱 簡單模式　慢慢來！':'❤️ × '+G.lives,1.8,()=>{ G.state='play'; Music.start(G.theme.music); })); }
+function enterLevel(i){ loadLevel(i); KH.uses={star:0,fire:0}; const d=LEVELS[i]; talkOnce('pre'+i,PRE[i],()=>showCard(d.name,G.easy?'🌱 簡單模式　慢慢來！':'❤️ × '+G.lives,1.8,()=>{ G.state='play'; Music.start(G.theme.music); })); }
 function restartAfterDeath(){ G.lives--; saveGame(); if(G.lives<=0){ gameOver(); return; } loadLevel(G.lvl); showCard(LEVELS[G.lvl].name,'❤️ × '+G.lives+(G.check&&G.check.lvl===G.lvl?'　從中繼點出發':''),1.4,()=>{ G.state='play'; Music.start(G.theme.music); }); }
 function clearLevel(goal){ bigWord('過關！',3); FX.fire=0; G.state='clear'; G.stateT=0; G.goal=goal; Music.stop(); SFX.play('clear'); const p=G.player; p.vx=0; p.dashT=0; p.pound=0; burst(goal.x,goal.y+1.5,0,40,0xd0a0ff,7,.15,0,1); flash(.4); }
 function gameOver(){ Music.stop(); G.state='msg'; $('#msgTitle').textContent='GAME OVER'; $('#msgText').innerHTML='分數：'+Math.floor(G.score)+'<br>要從這一關重新開始嗎？'; $('#msgBtn').textContent='再挑戰一次！';
@@ -1728,7 +1749,7 @@ function gameOver(){ Music.stop(); G.state='msg'; $('#msgTitle').textContent='GA
 function winGame(end){ Music.start(end==='together'?'dream':'bright'); confetti(120); recordEnding(end||'home'); saveGame(); G.state='msg'; $('#hud').classList.add('hidden'); $('#touch').classList.add('hidden'); const tot=G.medalsGot.size, E=end==='together'?['結局二：一起看星星',HERO().name+'讓星星亮回來，也幫大王找回了朋友。','帶著星光回家']:['結局一：星光歸位',HERO().name+'把星星全部帶回來了！','邀大王一起看星星'];
  $('#msgTitle').textContent=E[0]; $('#msgText').innerHTML=E[1]+'<br>'+(endingsSeen().length>1?'兩個結局都看過了！':'另一個結局：回地圖再打一次天空要塞，選「'+E[2]+'」。')+'<br>最終分數：<b>'+Math.floor(G.score)+'</b>　星星徽章：<b>'+tot+'/'+MEDALS_ALL+'</b>'+(tot>=MEDALS_ALL?'<br>🌟 全收集！你是真正的星星大師！':'<br>回到地圖，把 '+MEDALS_ALL+' 枚星星徽章全部找出來吧！（提示：風車山谷有秘密出口）');
  $('#msgBtn').textContent='回到地圖'; $('#msgBtn').onclick=()=>{ $('#msg').classList.add('hidden'); showMap(3); }; $('#msg').classList.remove('hidden'); SFX.play('clear'); }
-function togglePause(){ if(G.state==='play'){ G.state='pause'; Music.stop(); $('#msgTitle').textContent='暫停'; $('#msgText').textContent='按 P 或 Esc 繼續'; $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=togglePause; $('#msg').classList.remove('hidden'); }
+function togglePause(){ if(G.state==='play'){ G.state='pause'; Music.stop(); $('#msgTitle').textContent='暫停'; if(isTouch) $('#msgText').textContent='按「繼續」回到遊戲'; else $('#msgText').innerHTML=pauseKeys(); $('#msgBtn').textContent='繼續'; $('#msgBtn').onclick=togglePause; $('#msg').classList.remove('hidden'); }
  else if(G.state==='pause'){ G.state='play'; $('#msg').classList.add('hidden'); Music.start(levelMusic()); } }
 $('#startBtn').onclick=titleStart; $('#contBtn').onclick=continueGame;
 
@@ -1851,6 +1872,7 @@ function frame(now){ requestAnimationFrame(frame); let dt=Math.min(.05,(now-last
  if(G.state!=='clear') syncVisuals(dt); else { T+=dt; for(const e of G.ents) if(e.type==='goal'){ e.disc.rotation.z=-T*3; } }
  updCamera(dt,G.state==='title');
  if(G.state==='play') updHud();
+ updKeyHint();
  renderer.render(scene,camera); }
 unpackAssets().then(()=>{ setEasy(store.get('starhop.easy.v1')); loadFx(); loadLevel(0); setupTitle(); $('#startBtn').disabled=false; last=performance.now(); requestAnimationFrame(frame); });
 </script>
