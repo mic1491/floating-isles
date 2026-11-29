@@ -1014,7 +1014,8 @@ function spawn(d){ const x=d.x, y=d.y; let e=null;
   case 'door': if(d.portal){ const g=new THREE.Group(); for(let i=0;i<2;i++){ const t=new THREE.Mesh(new THREE.TorusGeometry(.85-i*.28,.1,8,28),MAT.gold); t.position.y=1.1; g.add(t); }
     const star=M(GEO.star,MAT.gold,.4,.4,.4,0,1.1,0,g); e={type:'door',portal:true,x:x+.5,y,w:1.4,h:2,tx:d.tx,ty:d.ty,star,m:g}; break; }
    { const g=new THREE.Group(); M(GEO.sph,MX.bark,.85,1.25,.55,0,.9,-.15,g); M(GEO.sph,MX.hole,.48,.72,.2,0,.72,.3,g); M(GEO.sph,MX.moss,.9,.35,.6,0,1.95,-.15,g); M(GEO.sph,MX.moss,.4,.3,.4,.55,1.7,.1,g);
-   const star=M(GEO.star,MAT.gold,.28,.28,.28,0,1.72,.42,g); e={type:'door',x:x+.5,y,w:1,h:1.6,tx:d.tx,ty:d.ty,star,m:g}; break; }
+   const star=M(GEO.star,MAT.gold,.28,.28,.28,0,1.72,.42,g); for(const c of g.children) c.position.z-=1.05; // set back, so a player in the doorway stands in front of it
+    e={type:'door',x:x+.5,y,w:1,h:1.6,tx:d.tx,ty:d.ty,star,m:g}; break; }
   case 'mplat': { const w=d.w||2; e={type:'mplat',plat:true,solid:true,w,h:.4,ax:d.ax||'x',range:d.range||2,speed:d.speed||1,ph:d.ph||0,t:0,bx:x+w/2,by:y+.6,dx:0,dy:0}; e.x=e.bx; e.y=e.by; e.m=M(GEO.box,EM.mplat,w,.4,1.6,0,0,0); e.m.receiveShadow=true; break; }
   case 'fplat': { const w=d.w||2; e={type:'fplat',plat:true,solid:true,w,h:.4,st:0,t:0,bx:x+w/2,by:y+.6,dx:0,dy:0,vy:0}; e.x=e.bx; e.y=e.by; e.m=M(GEO.box,EM.fplat,w,.4,1.6,0,0,0); e.m.receiveShadow=true; break; }
  }
