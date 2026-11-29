@@ -54,6 +54,7 @@
 | 商店、貼紙 | `const SHOP`、`const STICKERS` |
 | 特效（大字、煙火） | `effects pack` 區塊 |
 | 劇情台詞、結局 | `/*STORY*/` 區塊：`introPages`、`PRE`、`POST`、`bossTalk`、`finale` |
+| 主畫面閒置的片頭動畫（分鏡、秒數、字幕、電腦自動操作） | `title intro` 區塊：`INTRO_SHOTS`、`INTRO_STAGES`、`INTRO_AUTO`。示範中不可寫入存檔 |
 
 ## 關卡怎麼寫
 
